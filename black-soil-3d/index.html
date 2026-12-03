@@ -154,11 +154,127 @@
       </div>
       <span class="route-line" aria-hidden="true"></span>
     </section>
+
+    <section class="chapter-three" id="chapter-three" aria-labelledby="chapter-three-title">
+      <header class="cases-intro">
+        <p class="chapter-number">第三章 / 03</p>
+        <h2 id="chapter-three-title">吉林四起案件<br><span>勾勒盗采地图</span></h2>
+        <p>公安部2024年1月公布的八起破坏黑土资源犯罪典型案例中，吉林占四起。公开涉案泥炭量相加至少为<strong>6.18万立方米</strong>。</p>
+      </header>
+
+      <div class="cases-layout">
+        <div class="cases-map-panel">
+          <div class="cases-map-heading">
+            <div><span>吉林省</span><strong>四案分布</strong></div>
+            <p>圆的面积对应公开涉案泥炭量</p>
+          </div>
+          <svg id="jilin-case-map" role="img" aria-label="吉林省永吉、桦甸、敦化、安图四起泥炭盗采案件地图" viewBox="0 0 760 600"></svg>
+          <div class="case-map-legend">
+            <span><i class="legend-circle small"></i>7400 m³</span>
+            <span><i class="legend-circle large"></i>3.3万 m³</span>
+          </div>
+          <div class="case-timeline" id="case-timeline" aria-label="四起案件作案时间对比"></div>
+          <p class="map-note">点位采用县级行政区中心点，仅表示案发行政区，不代表具体采挖坐标。</p>
+        </div>
+
+        <div class="cases-narrative">
+          <article class="case-step" data-case="yongji">
+            <p class="case-index">01 / 永吉</p>
+            <h3>持续三年多的分散盗采</h3>
+            <div class="case-volume"><strong>7400余</strong><span>立方米泥炭</span></div>
+            <p>2017年1月至2020年4月，胡某生等人在未取得采矿许可证的情况下，雇人使用钩机、翻斗车等工具盗挖泥炭，销往吉林市、长春市、公主岭市及山东寿光。2023年3月破案，抓获3名犯罪嫌疑人。</p>
+            <dl><div><dt>作案时间</dt><dd>2017.01—2020.04</dd></div><div><dt>抓获人数</dt><dd>3人</dd></div></dl>
+          </article>
+
+          <article class="case-step" data-case="huadian">
+            <p class="case-index">02 / 桦甸</p>
+            <h3>以生态农业项目建设为掩护</h3>
+            <div class="case-volume"><strong>9400余</strong><span>立方米泥炭</span></div>
+            <p>2023年2月，刘某武等人在八道河子镇耕地使用大型机械盗挖泥炭并对外销售。2023年4月，公安机关根据工作中发现的线索破案，抓获5名犯罪嫌疑人。</p>
+            <dl><div><dt>作案时间</dt><dd>2023年2月</dd></div><div><dt>抓获人数</dt><dd>5人</dd></div></dl>
+          </article>
+
+          <article class="case-step" data-case="dunhua">
+            <p class="case-index">03 / 敦化</p>
+            <h3>一条群众举报揭开跨省销售</h3>
+            <div class="case-volume"><strong>1.2万余</strong><span>立方米泥炭</span></div>
+            <p>2023年2月，宋某孝等人在大石头镇增益村南山水库附近非法开采泥炭，销往河北、山东、内蒙古、安徽及吉林蛟河。2023年8月，公安机关根据举报线索破案，抓获3名犯罪嫌疑人。</p>
+            <dl><div><dt>作案时间</dt><dd>2023年2月</dd></div><div><dt>抓获人数</dt><dd>3人</dd></div></dl>
+          </article>
+
+          <article class="case-step" data-case="antu">
+            <p class="case-index">04 / 安图</p>
+            <h3>四处场地与二十八台车辆</h3>
+            <div class="case-volume"><strong>3.3万余</strong><span>立方米泥炭</span></div>
+            <p>2023年4月至5月，王某等人在二道白河镇多处地点组织盗采泥炭和山皮石；另涉山皮石4500余立方米。2023年6月破案，现场查扣钩机、渣土车等车辆28台，查处盗采场地4处。</p>
+            <dl><div><dt>作案时间</dt><dd>2023.04—05</dd></div><div><dt>抓获人数</dt><dd>5人</dd></div></dl>
+          </article>
+
+          <div class="cases-summary">
+            <p class="step-label">四案合计</p>
+            <strong>至少6.18万 m³</strong>
+            <p>“至少”来自四案公开数字均使用“余”字。该合计只包括公开披露的涉案泥炭量，不含安图案另涉的4500余立方米山皮石。</p>
+            <a class="flow-next" href="#chapter-four">查看两案的销售流向 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="cases-source">地图边界：阿里云 DataV 行政区划数据；案件信息：公安部2024年1月公布的八起破坏黑土资源犯罪典型案例。</p>
+    </section>
+
+    <section class="chapter-four" id="chapter-four" aria-labelledby="chapter-four-title">
+      <div class="flow-wrap" id="flow-interactive" data-flow-case="yongji">
+        <header class="flow-intro">
+          <p class="chapter-number">第四章 / 04</p>
+          <h2 id="chapter-four-title">被挖走的土<br>卖到了哪里？</h2>
+          <p>永吉的泥炭卖到了山东寿光。敦化案披露的销往地还包括河北、内蒙古和安徽。切换案件，看泥炭从吉林流向哪些地方。</p>
+        </header>
+
+        <div class="flow-switch" role="group" aria-label="选择案件">
+          <button type="button" data-flow-switch="yongji" aria-pressed="true" aria-controls="flow-network">永吉案</button>
+          <button type="button" data-flow-switch="dunhua" aria-pressed="false" aria-controls="flow-network">敦化案</button>
+        </div>
+
+        <div class="flow-layout" id="flow-network">
+          <figure class="flow-figure">
+            <div class="flow-legend" aria-label="地图图例">
+              <span><i class="flow-legend-origin"></i>案发地</span>
+              <span><i class="flow-legend-city"></i>城市级销往地</span>
+              <span><i class="flow-legend-region"></i>省级销往地区</span>
+              <span><i class="flow-legend-line"></i>公开销售流向</span>
+            </div>
+            <div class="flow-map-layout">
+              <svg id="china-flow-map" viewBox="0 0 720 520" role="img" aria-label="中国地图上的销售流向"></svg>
+              <div class="flow-local">
+                <p>吉林省内流向 · 放大</p>
+                <svg id="jilin-flow-map" viewBox="0 0 320 186" role="img" aria-label="吉林省内的销售流向"></svg>
+              </div>
+            </div>
+            <p id="flow-map-status" role="status"></p>
+            <figcaption>虚线箭头连接案发地和通报列出的销往地，表示销售方向。城市点采用行政中心，省级流向以省域内示意位置标出。通报未公开行车路线和分目的地销量。</figcaption>
+          </figure>
+
+          <aside class="flow-sidebar" aria-label="销往地与物料详情">
+            <div class="flow-summary" aria-live="polite">
+              <h3 id="flow-origin">吉林永吉</h3>
+              <p><strong id="flow-total">7400余</strong> m³ <span>全案涉案泥炭量</span></p>
+            </div>
+            <div class="flow-destination-heading">
+              <h4>通报点名的销往地</h4>
+              <span id="flow-count">4 处</span>
+            </div>
+            <div class="flow-destinations" id="flow-destinations" role="group" aria-label="选择销往地"></div>
+            <div class="flow-detail" id="flow-detail" aria-live="polite"></div>
+          </aside>
+        </div>
+
+        <p class="flow-source">案件数据来自<a href="https://www.chinanews.com.cn/gn/2024/01-30/10155308.shtml">公安部 2024 年 1 月 30 日通报（中新网转载）</a>。底图和行政区位置来自<a href="https://datav.aliyun.com/portal/school/atlas/area_selector">阿里云 DataV 行政区划数据</a>。</p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>数据来源：中国科学院《东北黑土地白皮书（2020）》、相关期刊监测研究、水利部《2022年中国水土保持公报》。</p>
-    <p>本页面为第一、二板块3D叙事原型。</p>
+    <p>数据来源：中国科学院《东北黑土地白皮书（2020）》、相关期刊监测研究、水利部《2022年中国水土保持公报》、公安部破坏黑土资源犯罪典型案例。</p>
+    <p>本页面呈现第一至第四板块交互原型。</p>
   </footer>
 
   <div class="loading-screen" id="loading-screen">
@@ -184,5 +300,7 @@
     }, 8000);
   </script>
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./cases-map.js"></script>
+  <script type="module" src="./flow-map.js"></script>
 </body>
 </html>

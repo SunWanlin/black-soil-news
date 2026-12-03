@@ -16,8 +16,10 @@ const naturalLabel = document.querySelector("#natural-label");
 const miningLabel = document.querySelector("#mining-label");
 
 let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.body.classList.toggle("reduced-motion", reducedMotion);
 let activeScene = 0;
 let erosionMode = "water";
+let soilSceneActive = true;
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 800 ? 1.35 : 1.75));
@@ -265,6 +267,10 @@ const sceneCopy = [
   ["驶离农田", "下一章将追踪采挖、运输与销售网络"]
 ];
 
+function updateStoryChapter(index) {
+  progressLabel.textContent = index === 0 ? "引子" : index <= 4 ? "第一章" : index <= 8 ? "第二章" : "下一章";
+}
+
 function setTargetForScene(index) {
   activeScene = index;
   const mobile = window.innerWidth < 800;
@@ -278,7 +284,9 @@ function setTargetForScene(index) {
 
   statusTitle.textContent = sceneCopy[index][0];
   statusDetail.textContent = sceneCopy[index][1];
-  progressLabel.textContent = index === 0 ? "引子" : index <= 4 ? "第一章" : index <= 8 ? "第二章" : "下一章";
+  if (!document.body.classList.contains("maps-active")) {
+    updateStoryChapter(index);
+  }
 
   targetProfileX = index === 5 ? (mobile ? -1.2 : -2.4) : 0;
   targetProfileY = index === 5 ? -5.2 : 0;
@@ -337,6 +345,7 @@ document.querySelectorAll("[data-erosion]").forEach(button => {
 
 motionToggle.addEventListener("click", () => {
   reducedMotion = !reducedMotion;
+  document.body.classList.toggle("reduced-motion", reducedMotion);
   motionToggle.setAttribute("aria-pressed", String(reducedMotion));
   motionToggle.querySelector("span:last-child").textContent = reducedMotion ? "恢复动态" : "减少动态";
 });
@@ -353,6 +362,10 @@ window.addEventListener("resize", resize);
 const clock = new THREE.Clock();
 function animate() {
   const t = clock.getElapsedTime();
+  if (!soilSceneActive) {
+    requestAnimationFrame(animate);
+    return;
+  }
   const ease = reducedMotion ? 1 : .055;
   camera.position.x += (targetCamera.x - camera.position.x) * ease;
   camera.position.y += (targetCamera.y - camera.position.y) * ease;
@@ -429,3 +442,8 @@ function animate() {
 setTargetForScene(0);
 animate();
 requestAnimationFrame(() => setTimeout(() => loading.classList.add("hidden"), 650));
+
+window.addEventListener("soilscenechange", event => {
+  soilSceneActive = event.detail.active;
+  if (soilSceneActive) updateStoryChapter(activeScene);
+});
