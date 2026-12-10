@@ -2,10 +2,323 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=./black-soil-3d/">
-  <title>黑土地去哪了</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171914">
+  <title>黑土地去哪了 | 3D叙事原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a href="./black-soil-3d/">进入黑土地3D数据新闻</a>
+  <a class="skip-link" href="#policy">跳到正文</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回开头">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>黑土地去哪了</span>
+    </a>
+    <div class="chapter-progress" aria-label="阅读进度">
+      <span id="progress-label">第一章</span>
+      <div class="progress-track"><i id="progress-fill"></i></div>
+    </div>
+    <button class="soundless-button" id="motion-toggle" type="button" aria-pressed="false">
+      <span class="pause-icon" aria-hidden="true"></span>
+      <span>减少动态</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <div class="scene-shell" aria-hidden="true">
+      <canvas id="soil-canvas"></canvas>
+      <div class="scene-vignette"></div>
+      <div class="scene-status" id="scene-status">
+        <span class="status-kicker">当前视图</span>
+        <strong id="status-title">东北黑土地</strong>
+        <span id="status-detail">地表之下，每一厘米都需要漫长时间形成</span>
+      </div>
+      <div class="scale-label" id="scale-label">
+        <span>黑土层厚度</span>
+        <strong id="scale-value">43.65 cm</strong>
+      </div>
+      <div class="soil-layer-label layer-top" id="layer-top-label">富含有机质的耕作层</div>
+      <div class="soil-layer-label layer-middle" id="layer-middle-label">保水犁底层</div>
+      <div class="soil-layer-label layer-base" id="layer-base-label">不利于作物生长的自然土层</div>
+      <div class="comparison-label natural-label" id="natural-label">
+        <span>自然侵蚀</span><strong>以年为单位累积</strong>
+      </div>
+      <div class="comparison-label mining-label" id="mining-label">
+        <span>人为盗采</span><strong>数日或数月即可搬离</strong>
+      </div>
+    </div>
+
+    <section id="policy" class="prologue" aria-labelledby="policy-title">
+      <article class="story-step prelude-step" data-scene="0" data-shot="field"><div>
+        <p class="chapter-number">第一章 / 01　政策定位</p>
+        <h2 id="policy-title">一片土为何被写进国家议程</h2>
+        <p>严守耕地红线，是我国保障粮食安全的宏观战略底线。长久以来，耕地数量红线受到高度重视，耕地保有量、永久基本农田保护等刚性约束政策持续落地。在这一背景下，东北黑土地的保护尤为关键。</p>
+        <a href="#grain" class="prelude-link">进入土层 ↓</a>
+      </div></article>
+      <article id="grain" class="story-step prelude-step" data-scene="0" data-shot="grain"><div>
+        <p class="chapter-number">东北粮仓 / 土层剖面</p>
+        <p>作为世界四大黑土区之一，东北黑土有机质含量高、生产潜力突出，被称为“黄金玉米带”“大豆之乡”，粮食产量约占全国的<strong class="grain-share">1/4</strong>，是保障我国商品粮供给的核心载体。</p>
+      </div></article>
+      <article class="story-step prelude-step" data-scene="0" data-shot="policy"><div>
+        <p class="chapter-number">吉林梨树 / 2020 年 7 月 22 日</p>
+        <h2>耕地中的大熊猫</h2>
+        <p>2020 年 7 月 22 日，习近平总书记在吉林四平梨树县的国家百万亩绿色食品原料（玉米）标准化生产基地考察时提出，一定要采取有效措施，保护好黑土地这一“耕地中的大熊猫”，留给子孙后代。</p><p>全国人大常委会法工委在解读黑土地保护法时提到，保护好黑土地，事关国家粮食安全、生态安全，事关中华民族永续发展。</p>
+        <p>如此珍贵的黑土地正在流失，它可以被雨水和风力搬进一道道沟壑，也可以在几个夜里被机械挖走、装车运出省界。耕地还在，能供养作物的那一层在减少。</p>
+      </div></article>
+    </section>
+    <section class="hero story-step opening-hero" data-scene="0" id="story">
+      <div class="hero-copy">
+        <p class="eyebrow">东北黑土地调查</p>
+        <h1>黑土地<br>去哪了？</h1>
+        <p class="dek">从土层变薄，到风、水与机械共同作用下的流失，一块土地正在经历怎样的变化？</p>
+        <div class="scroll-cue" aria-hidden="true"><span></span>向下滚动进入土层</div>
+      </div>
+    </section>
+
+    <section class="chapter chapter-one" aria-labelledby="chapter-one-title">
+      <div class="chapter-intro story-step" data-scene="1">
+        <p class="chapter-number">第二章 / 02</p>
+        <h2 id="chapter-one-title">持续变薄<br><span>黑土地看不见的损耗</span></h2>
+        <p>我国东北黑土地约占全球黑土区总面积的12%。面积之外，更紧迫的变量是厚度。</p>
+      </div>
+
+      <article class="story-step data-step align-left" data-scene="2">
+        <div class="story-card">
+          <p class="step-label">把地表切开</p>
+          <h3>黑土不是一个平面，而是一层会被消耗的土壤</h3>
+          <p>拖动视线进入地表之下，黑色表土与下层黄土的界线逐渐显现。右侧刻度用于展示厚度变化，不代表具体地块的地质测量结果。</p>
+          <div class="metric-row">
+            <div><strong>12%</strong><span>东北黑土区约占全球黑土区面积</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-step data-step align-left" data-scene="3">
+        <div class="story-card">
+          <p class="step-label">厚度警戒</p>
+          <h3>部分吉林黑土已薄到不足30厘米</h3>
+          <p>不同指标的统计对象并不相同，因此分别呈现，不做加总。</p>
+          <div class="stat-stack">
+            <div class="stat-line"><strong>42%</strong><span>薄层黑土厚度不足30厘米</span></div>
+            <div class="stat-line danger"><strong>14.6%</strong><span>“破皮黄”厚度低于20厘米</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-step data-step align-left" data-scene="4">
+        <div class="story-card">
+          <p class="step-label">近40年变化</p>
+          <h3>吉林黑土层平均减薄23.65厘米</h3>
+          <p>半透明轮廓保留原始厚度，实体土层降至当前水平。减少的不是抽象数字，而是作物扎根与保持水肥的空间。</p>
+          <div class="loss-meter" aria-label="土层平均减薄23.65厘米">
+            <span>原始厚度</span><i></i><b>−23.65 cm</b><span>当前厚度</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter-two" aria-labelledby="chapter-two-title">
+      <div class="chapter-intro story-step" data-scene="5">
+        <p class="chapter-number">第三章 / 03</p>
+        <h2 id="chapter-two-title">双重流失<br><span>自然侵蚀之外，还有人为盗采</span></h2>
+        <p>镜头从土层剖面缓缓拉远，同一块土地展开为两种流失路径。土都在离开农田，速度、路径和后果却不相同。</p>
+      </div>
+
+      <article class="story-step data-step align-right" data-scene="6">
+        <div class="story-card light-card">
+          <p class="step-label">自然侵蚀</p>
+          <h3>风与水持续搬运地表</h3>
+          <p>2022年，东北黑土区108.75万平方公里土地中，有21.15万平方公里发生水土流失。</p>
+          <div class="segmented-control" role="group" aria-label="选择侵蚀类型">
+            <button type="button" class="active" data-erosion="water">水力侵蚀 <b>13.49万 km²</b></button>
+            <button type="button" data-erosion="wind">风力侵蚀 <b>7.66万 km²</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-step data-step align-right" data-scene="7">
+        <div class="story-card light-card">
+          <p class="step-label">侵蚀沟</p>
+          <h3>缓慢流失最终留下肉眼可见的裂口</h3>
+          <div class="headline-metrics">
+            <div><strong>66.67万</strong><span>条侵蚀沟</span></div>
+            <div><strong>23.24万 km</strong><span>侵蚀沟总长</span></div>
+            <div><strong>417.72万亩</strong><span>直接占毁耕地</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-step data-step align-right" data-scene="8">
+        <div class="story-card light-card">
+          <p class="step-label">人为盗采</p>
+          <h3>机械改变了土离开农田的速度</h3>
+          <p>自然侵蚀依附于地形与气候，以年为单位发生；盗采让黑土沿着道路和订单，在数日或数月内离开。</p>
+          <div class="time-contrast">
+            <div><span>自然侵蚀</span><strong>年 / 十年</strong></div>
+            <i></i>
+            <div><span>人为盗采</span><strong>日 / 月</strong></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="handoff story-step" data-scene="9">
+      <div>
+        <p class="eyebrow">下一章</p>
+        <h2>土被装上货车之后，去了哪里？</h2>
+        <p>接下来，从吉林四起案件进入采挖、运输与销售网络。</p>
+      </div>
+      <span class="route-line" aria-hidden="true"></span>
+    </section>
+
+    <section class="chapter-three" id="chapter-three" aria-labelledby="chapter-three-title">
+      <header class="cases-intro">
+        <p class="chapter-number">第四章 / 04</p>
+        <h2 id="chapter-three-title">吉林四起案件<br><span>勾勒盗采地图</span></h2>
+        <p>公安部2024年1月公布的八起破坏黑土资源犯罪典型案例中，吉林占四起。公开涉案泥炭量相加至少为<strong>6.18万立方米</strong>。</p>
+      </header>
+
+      <div class="cases-layout">
+        <div class="cases-map-panel">
+          <div class="cases-map-heading">
+            <div><span>吉林省</span><strong>四案分布</strong></div>
+            <p>圆的面积对应公开涉案泥炭量</p>
+          </div>
+          <svg id="jilin-case-map" role="img" aria-label="吉林省永吉、桦甸、敦化、安图四起泥炭盗采案件地图" viewBox="0 0 760 600"></svg>
+          <div class="case-map-legend">
+            <span><i class="legend-circle small"></i>7400 m³</span>
+            <span><i class="legend-circle large"></i>3.3万 m³</span>
+          </div>
+          <div class="case-timeline" id="case-timeline" aria-label="四起案件作案时间对比"></div>
+          <p class="map-note">点位采用县级行政区中心点，仅表示案发行政区，不代表具体采挖坐标。</p>
+        </div>
+
+        <div class="cases-narrative">
+          <article class="case-step" data-case="yongji">
+            <p class="case-index">01 / 永吉</p>
+            <h3>持续三年多的分散盗采</h3>
+            <div class="case-volume"><strong>7400余</strong><span>立方米泥炭</span></div>
+            <p>2017年1月至2020年4月，胡某生等人在未取得采矿许可证的情况下，雇人使用钩机、翻斗车等工具盗挖泥炭，销往吉林市、长春市、公主岭市及山东寿光。2023年3月破案，抓获3名犯罪嫌疑人。</p>
+            <dl><div><dt>作案时间</dt><dd>2017.01—2020.04</dd></div><div><dt>抓获人数</dt><dd>3人</dd></div></dl>
+          </article>
+
+          <article class="case-step" data-case="huadian">
+            <p class="case-index">02 / 桦甸</p>
+            <h3>以生态农业项目建设为掩护</h3>
+            <div class="case-volume"><strong>9400余</strong><span>立方米泥炭</span></div>
+            <p>2023年2月，刘某武等人在八道河子镇耕地使用大型机械盗挖泥炭并对外销售。2023年4月，公安机关根据工作中发现的线索破案，抓获5名犯罪嫌疑人。</p>
+            <dl><div><dt>作案时间</dt><dd>2023年2月</dd></div><div><dt>抓获人数</dt><dd>5人</dd></div></dl>
+          </article>
+
+          <article class="case-step" data-case="dunhua">
+            <p class="case-index">03 / 敦化</p>
+            <h3>一条群众举报揭开跨省销售</h3>
+            <div class="case-volume"><strong>1.2万余</strong><span>立方米泥炭</span></div>
+            <p>2023年2月，宋某孝等人在大石头镇增益村南山水库附近非法开采泥炭，销往河北、山东、内蒙古、安徽及吉林蛟河。2023年8月，公安机关根据举报线索破案，抓获3名犯罪嫌疑人。</p>
+            <dl><div><dt>作案时间</dt><dd>2023年2月</dd></div><div><dt>抓获人数</dt><dd>3人</dd></div></dl>
+          </article>
+
+          <article class="case-step" data-case="antu">
+            <p class="case-index">04 / 安图</p>
+            <h3>四处场地与二十八台车辆</h3>
+            <div class="case-volume"><strong>3.3万余</strong><span>立方米泥炭</span></div>
+            <p>2023年4月至5月，王某等人在二道白河镇多处地点组织盗采泥炭和山皮石；另涉山皮石4500余立方米。2023年6月破案，现场查扣钩机、渣土车等车辆28台，查处盗采场地4处。</p>
+            <dl><div><dt>作案时间</dt><dd>2023.04—05</dd></div><div><dt>抓获人数</dt><dd>5人</dd></div></dl>
+          </article>
+
+          <div class="cases-summary">
+            <p class="step-label">四案合计</p>
+            <strong>至少6.18万 m³</strong>
+            <p>“至少”来自四案公开数字均使用“余”字。该合计只包括公开披露的涉案泥炭量，不含安图案另涉的4500余立方米山皮石。</p>
+            <a class="flow-next" href="#chapter-four">查看两案的销售流向 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="cases-source">地图边界：阿里云 DataV 行政区划数据；案件信息：公安部2024年1月公布的八起破坏黑土资源犯罪典型案例。</p>
+    </section>
+
+    <section class="chapter-four" id="chapter-four" aria-labelledby="chapter-four-title">
+      <div class="flow-wrap" id="flow-interactive" data-flow-case="yongji">
+        <header class="flow-intro">
+          <p class="chapter-number">第五章 / 05</p>
+          <h2 id="chapter-four-title">被挖走的土<br>卖到了哪里？</h2>
+          <p>永吉的泥炭卖到了山东寿光。敦化案披露的销往地还包括河北、内蒙古和安徽。切换案件，看泥炭从吉林流向哪些地方。</p>
+        </header>
+
+        <div class="flow-switch" role="group" aria-label="选择案件">
+          <button type="button" data-flow-switch="yongji" aria-pressed="true" aria-controls="flow-network">永吉案</button>
+          <button type="button" data-flow-switch="dunhua" aria-pressed="false" aria-controls="flow-network">敦化案</button>
+        </div>
+
+        <div class="flow-layout" id="flow-network">
+          <figure class="flow-figure">
+            <div class="flow-legend" aria-label="地图图例">
+              <span><i class="flow-legend-origin"></i>案发地</span>
+              <span><i class="flow-legend-city"></i>城市级销往地</span>
+              <span><i class="flow-legend-region"></i>省级销往地区</span>
+              <span><i class="flow-legend-line"></i>公开销售流向</span>
+            </div>
+            <div class="flow-map-layout">
+              <svg id="china-flow-map" viewBox="0 0 720 520" role="img" aria-label="中国地图上的销售流向"></svg>
+              <div class="flow-local">
+                <p>吉林省内流向 · 放大</p>
+                <svg id="jilin-flow-map" viewBox="0 0 320 186" role="img" aria-label="吉林省内的销售流向"></svg>
+              </div>
+            </div>
+            <p id="flow-map-status" role="status"></p>
+            <figcaption>虚线箭头连接案发地和通报列出的销往地，表示销售方向。城市点采用行政中心，省级流向以省域内示意位置标出。通报未公开行车路线和分目的地销量。</figcaption>
+          </figure>
+
+          <aside class="flow-sidebar" aria-label="销往地与物料详情">
+            <div class="flow-summary" aria-live="polite">
+              <h3 id="flow-origin">吉林永吉</h3>
+              <p><strong id="flow-total">7400余</strong> m³ <span>全案涉案泥炭量</span></p>
+            </div>
+            <div class="flow-destination-heading">
+              <h4>通报点名的销往地</h4>
+              <span id="flow-count">4 处</span>
+            </div>
+            <div class="flow-destinations" id="flow-destinations" role="group" aria-label="选择销往地"></div>
+            <div class="flow-detail" id="flow-detail" aria-live="polite"></div>
+          </aside>
+        </div>
+
+        <p class="flow-source">案件数据来自<a href="https://www.chinanews.com.cn/gn/2024/01-30/10155308.shtml">公安部 2024 年 1 月 30 日通报（中新网转载）</a>。底图和行政区位置来自<a href="https://datav.aliyun.com/portal/school/atlas/area_selector">阿里云 DataV 行政区划数据</a>。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>数据来源：中国科学院《东北黑土地白皮书（2020）》、相关期刊监测研究、水利部《2022年中国水土保持公报》、公安部破坏黑土资源犯罪典型案例。</p>
+    <p>本页面呈现第一至第四板块交互原型。</p>
+  </footer>
+
+  <div class="loading-screen" id="loading-screen">
+    <div class="soil-loader"><span></span></div>
+    <p>正在进入黑土地</p>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <script>
+    window.setTimeout(function () {
+      var screen = document.getElementById("loading-screen");
+      if (screen && !screen.classList.contains("hidden")) {
+        screen.classList.add("load-failed");
+        var message = screen.querySelector("p");
+        if (message) message.textContent = "3D场景加载失败，请刷新页面或更换浏览器";
+      }
+    }, 8000);
+  </script>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./cases-map.js"></script>
+  <script type="module" src="./flow-map.js"></script>
 </body>
 </html>
