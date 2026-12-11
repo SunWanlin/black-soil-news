@@ -8,6 +8,7 @@ const cases = [
 const svg = document.querySelector("#jilin-case-map");
 const chapter = document.querySelector("#chapter-three");
 const flowChapter = document.querySelector("#chapter-four");
+const ledgerChapter = document.querySelector("#chapter-five");
 const steps = [...document.querySelectorAll(".case-step")];
 const timeline = document.querySelector("#case-timeline");
 const progressLabel = document.querySelector("#progress-label");
@@ -239,12 +240,13 @@ let scrollFrame = 0;
 let activeMapChapter = null;
 function updateMapChapter() {
   const readingLine = window.innerHeight * .36;
-  const nextChapter = flowChapter.getBoundingClientRect().top < readingLine ? flowChapter
+  const nextChapter = ledgerChapter.getBoundingClientRect().top < readingLine ? ledgerChapter
+    : flowChapter.getBoundingClientRect().top < readingLine ? flowChapter
     : chapter.getBoundingClientRect().top < readingLine ? chapter : null;
   if (nextChapter === activeMapChapter) return;
   activeMapChapter = nextChapter;
   document.body.classList.toggle("maps-active", Boolean(nextChapter));
-  if (nextChapter) progressLabel.textContent = nextChapter === flowChapter ? "第五章" : "第四章";
+  if (nextChapter) progressLabel.textContent = nextChapter === ledgerChapter ? "第五章" : nextChapter === flowChapter ? "第四章" : "第三章";
   window.dispatchEvent(new CustomEvent("soilscenechange", { detail: { active: !nextChapter } }));
 }
 

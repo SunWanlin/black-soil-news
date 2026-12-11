@@ -330,7 +330,7 @@ const sceneCopy = [
 ];
 
 function updateStoryChapter(index) {
-  progressLabel.textContent = index === 0 ? "第一章" : index <= 4 ? "第二章" : index <= 8 ? "第三章" : "下一章";
+  progressLabel.textContent = index === 0 ? "引言" : index <= 4 ? "第一章" : index <= 8 ? "第二章" : "下一章";
 }
 
 let openingShot='field';
