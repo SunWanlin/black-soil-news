@@ -7,6 +7,7 @@
   <title>黑土地去哪了 | 3D叙事原型</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./investigation.css">
 </head>
 <body>
   <a class="skip-link" href="#policy">跳到正文</a>
@@ -380,11 +381,34 @@
         </div>
       </div>
     </section>
+    <section id="chapter-six" aria-labelledby="inquiry-title">
+      <header class="inq-head"><p class="chapter-number">第六章 / 06</p><h2 id="inquiry-title">盗采为什么难以被看见</h2></header>
+      <article id="patrol" class="inq-scroll"><div class="inq-stick"><small>01 / 巡查盲区</small><h3>找不到</h3><p>人工巡查一次能看清的，只是一小片地面。</p>
+        <svg id="patrol-map" viewBox="0 0 480 310" tabindex="0" role="img" aria-label="东北地形示意，移动指针、轻触或按方向键移动巡查光束"><defs><pattern id="field" width="12" height="12" patternTransform="rotate(25)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#716d49"/><path d="M2 0v12 M5 0v12" stroke="#989367"/></pattern><clipPath id="beam"><circle cx="240" cy="155" r="32"/></clipPath></defs><g id="province-shapes"></g><g clip-path="url(#beam)"><use href="#province-shapes" class="lit"/><path d="M165 172l18 -8 8 14 -20 7z M304 139h18v9h-18z M311 150h14v5h-14z" fill="#ddad70"/></g><circle id="beam-edge" cx="240" cy="155" r="32" fill="none" stroke="#e4c68c"/><g class="inq-map-label"><text x="305" y="103">黑龙江</text><text x="273" y="190">吉林</text><text x="201" y="247">辽宁</text><text x="110" y="149">内蒙古</text></g></svg>
+        <p class="patrol-key"><i aria-hidden="true"></i>黄色方块：盗采区域（示意）</p>
+        <div class="obstacles"><span>位置偏僻</span><span>跨行政边界</span><span>施工名义掩护</span></div><p>案发地点多在偏僻地块、省域交界，或以合法项目为名的施工现场，仅靠地面巡查很难及时识别。</p></div></article>
+      <article id="months" class="inq-scroll"><div class="inq-stick"><small>02 / 时间盲区</small><h3>发现得太晚</h3><p>永吉案：从 2017 年 1 月到 2020 年 4 月，盗采持续约 <b>3 年 4 个月</b>。</p>
+        <div class="months-layout"><div class="month-display"><div id="tracks" aria-hidden="true"><svg id="track-truck" viewBox="0 0 40 64"><path d="M3 6h34v37H3z" fill="#3a4038" stroke="#d0ab71" stroke-width="2"/><path d="M7 10h26v29H7z" fill="#706049"/><path d="m9 32 4-15 10-4 8 9-3 12z" fill="#504438"/><path d="M3 44h34v14l-4 4H7l-4-4z" fill="#d1ad72"/><path d="M7 47h26l-2 7H9z" fill="#354445"/><path d="M5 58h6m18 0h6" stroke="#ffecb6" stroke-width="3"/></svg></div><div><strong id="month-date"></strong><p id="month-count"></p><small>车辙示意时间累积，不代表逐月盗采量。</small></div></div>
+        <aside class="months-other"><small>另案 / 内蒙古翁牛特旗</small><p>内蒙古翁牛特旗另一起案件从2021年12月持续到2023年3月，直到群众举报，公安机关才在现场查获约 4499 立方米黑土，而最终鉴定涉案量达1.28万余立方米。</p></aside></div></div></article>
+      <article id="inq-volume"><small>03 / 调查口径</small><h3>现场所见，不等于全部涉案量</h3><div class="inq-vessel" aria-hidden="true"><i></i></div><p>现场查获量：<b>约 4,499 立方米</b></p><button id="inspect" aria-controls="volume-result" aria-expanded="false">查看完整调查</button><div id="volume-result" hidden><p>案件最终鉴定涉案量：<b>1.28 万余立方米</b></p><p>按 12,800 立方米估算，两者相差约 8,301 立方米。现场查获量约占 35%，最终鉴定量约为现场的 2.84 倍。</p></div></article>
+      <article id="network" class="inq-scroll"><div class="inq-stick"><small>04 / 跨区域协作</small><h3>边界被连起来</h3>
+        <svg viewBox="0 0 465 336" role="img" aria-label="以莫莫格保护区为中心的区域协作图，白城、松原、大庆先连线，再在连线内形成网格">
+          <defs><clipPath id="net-frame"><rect width="465" height="336"/></clipPath></defs>
+          <g clip-path="url(#net-frame)"><g id="net-provinces"></g></g>
+          <g class="net-regions"><text x="12" y="75">内蒙古</text><text x="368" y="43">黑龙江</text><text x="386" y="274">吉林</text></g>
+          <g id="net-mesh" fill="none" stroke="#d3b573" stroke-width="0.9"></g>
+          <g class="net-roads" fill="none" stroke="#ddbc79" stroke-width="2"><path pathLength="1" d="M60 226L338 73"/><path pathLength="1" d="M338 73L304 302"/><path pathLength="1" d="M304 302L60 226"/></g>
+          <g class="net-cities" fill="#eac987" stroke="#201f18" stroke-width="2"><circle cx="60" cy="226" r="4"/><circle cx="304" cy="302" r="4"/><circle cx="338" cy="73" r="4"/><text x="40" y="248">白城</text><text x="292" y="325">松原</text><text x="347" y="80">大庆</text></g>
+          <path d="M154 182l-18 -25H62" fill="none" stroke="#edd09a"/><circle cx="154" cy="182" r="7" fill="#252b22" stroke="#ead29d"/><circle cx="154" cy="182" r="3" fill="#ead29d"/><text x="61" y="132">莫莫格保护区</text><text x="61" y="151">14.4 万公顷</text>
+        </svg><p class="net-story"><b id="net-date">2023 年 3 月</b><span id="net-caption">吉林镇赉的莫莫格国家级自然保护区提供了一个观察样本：保护区面积14.4万公顷，东邻黑龙江、北邻内蒙古。2023年3月，有村民向检察官反映省域交界处盗挖黑土。</span></p><small>节点与连线表示协作关系，不代表线索地点或流域边界。</small></div></article>
+      <article><small>05 / 调查工具链</small><h3>技术能发现异常，但不能代替取证</h3><div id="inq-tools"></div><p id="tool-result" aria-live="polite"></p></article>
+      <article id="inq-ruler"><small>司法解释 / 数量与面积</small><h3>入罪标准尺</h3><p>2025年施行的黑土地资源刑事司法解释把体积写进了入罪标准：在永久基本农田取黑土500立方米以上，或在永久基本农田以外的黑土地取黑土1000立方米以上，可达到非法占用农用地罪的相关数量标准。</p><label>土地类型 <select id="land-kind"><option value="500">永久基本农田</option><option value="1000">其他黑土地</option></select></label><p><label for="inq-amount">土方量</label> · <output id="amount-out" for="inq-amount"></output></p><div class="scale"><input id="inq-amount" type="range" min="0" max="1500" value="250" step="1"></div><p id="limit-out"></p><small>演示为司法解释中的数量、面积标准，二者不是换算关系。实际仍需结合土地性质、毁坏程度和案件证据判断。</small></article>
+    </section>
   </main>
 
   <footer>
     <p>数据来源：中国科学院《东北黑土地白皮书（2020）》、相关期刊监测研究、水利部《2022年中国水土保持公报》、公安部破坏黑土资源犯罪典型案例。</p>
-    <p>本页面呈现第一至第五板块交互原型。</p>
+    <p>本页面呈现第一至第六板块交互原型。</p>
   </footer>
 
   <div class="loading-screen" id="loading-screen">
@@ -413,5 +437,6 @@
   <script type="module" src="./cases-map.js"></script>
   <script type="module" src="./flow-map.js"></script>
   <script type="module" src="./ledger.js"></script>
+  <script type="module" src="./investigation.js"></script>
 </body>
 </html>
