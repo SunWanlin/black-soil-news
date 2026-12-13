@@ -10,6 +10,8 @@ const chapter = document.querySelector("#chapter-three");
 const flowChapter = document.querySelector("#chapter-four");
 const ledgerChapter = document.querySelector("#chapter-five");
 const investigationChapter = document.querySelector("#chapter-six");
+const farmChapter = document.querySelector("#chapter-seven");
+const recoveryChapter = document.querySelector("#chapter-eight");
 const steps = [...document.querySelectorAll(".case-step")];
 const timeline = document.querySelector("#case-timeline");
 const progressLabel = document.querySelector("#progress-label");
@@ -241,14 +243,16 @@ let scrollFrame = 0;
 let activeMapChapter = null;
 function updateMapChapter() {
   const readingLine = window.innerHeight * .36;
-  const nextChapter = investigationChapter.getBoundingClientRect().top < readingLine ? investigationChapter
+  const nextChapter = recoveryChapter.getBoundingClientRect().top < readingLine ? recoveryChapter
+    : farmChapter.getBoundingClientRect().top < readingLine ? farmChapter
+    : investigationChapter.getBoundingClientRect().top < readingLine ? investigationChapter
     : ledgerChapter.getBoundingClientRect().top < readingLine ? ledgerChapter
     : flowChapter.getBoundingClientRect().top < readingLine ? flowChapter
     : chapter.getBoundingClientRect().top < readingLine ? chapter : null;
   if (nextChapter === activeMapChapter) return;
   activeMapChapter = nextChapter;
   document.body.classList.toggle("maps-active", Boolean(nextChapter));
-  if (nextChapter) progressLabel.textContent = nextChapter === investigationChapter ? "第六章" : nextChapter === ledgerChapter ? "第五章" : nextChapter === flowChapter ? "第四章" : "第三章";
+  if (nextChapter) progressLabel.textContent = nextChapter === recoveryChapter ? "第八章" : nextChapter === farmChapter ? "第七章" : nextChapter === investigationChapter ? "第六章" : nextChapter === ledgerChapter ? "第五章" : nextChapter === flowChapter ? "第四章" : "第三章";
   window.dispatchEvent(new CustomEvent("soilscenechange", { detail: { active: !nextChapter } }));
 }
 
