@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="./investigation.css">
   <link rel="stylesheet" href="./farmland.css">
   <link rel="stylesheet" href="./recovery.css">
+  <link rel="stylesheet" href="./chapter-type.css">
+  <link rel="stylesheet" href="./keep.css">
   <noscript><style>#loading-screen{display:none}</style></noscript>
 </head>
 <body>
@@ -30,6 +32,21 @@
     </button>
   </header>
 
+  <nav class="chapter-rail" aria-label="章节导览">
+    <button type="button" aria-expanded="false" aria-controls="chapter-links">目录</button>
+    <div id="chapter-links">
+      <a href="#top"><b>序</b><span>引言</span></a>
+      <a href="#chapter-one"><b>01</b><span>黑土层持续变薄</span></a>
+      <a href="#chapter-two"><b>02</b><span>自然侵蚀与人为盗采</span></a>
+      <a href="#chapter-three"><b>03</b><span>吉林四案与盗采地图</span></a>
+      <a href="#chapter-four"><b>04</b><span>被挖走的土卖到了哪里</span></a>
+      <a href="#chapter-five"><b>05</b><span>黑土价值的三本账</span></a>
+      <a href="#chapter-six"><b>06</b><span>盗采为什么难以被看见</span></a>
+      <a href="#chapter-seven"><b>07</b><span>农田如何失去耕作能力</span></a>
+      <a href="#chapter-eight"><b>08</b><span>土填回去了，耕地恢复了吗</span></a>
+      <a href="#chapter-nine"><b>09</b><span>如何让黑土留在原地</span></a>
+    </div>
+  </nav>
   <main id="top">
     <div class="scene-shell" aria-hidden="true">
       <canvas id="soil-canvas"></canvas>
@@ -80,9 +97,9 @@
       </div>
     </section>
 
-    <section class="chapter chapter-one" aria-labelledby="chapter-one-title">
+    <section class="chapter chapter-one" id="chapter-one" aria-labelledby="chapter-one-title">
       <div class="chapter-intro story-step" data-scene="1">
-        <p class="chapter-number">第一章 / 01</p>
+        <p class="chapter-number">第一章</p>
         <h2 id="chapter-one-title">持续变薄<br><span>黑土地看不见的损耗</span></h2>
         <p>我国东北黑土地约占全球黑土区总面积的12%。面积之外，更紧迫的变量是厚度。</p>
       </div>
@@ -122,15 +139,15 @@
       </article>
     </section>
 
-    <section class="chapter chapter-two" aria-labelledby="chapter-two-title">
+    <section class="chapter chapter-two" id="chapter-two" aria-labelledby="chapter-two-title">
       <div class="chapter-intro story-step" data-scene="5">
-        <p class="chapter-number">第二章 / 02</p>
+        <p class="chapter-number">第二章</p>
         <h2 id="chapter-two-title">双重流失<br><span>自然侵蚀之外，还有人为盗采</span></h2>
         <p>镜头从土层剖面缓缓拉远，同一块土地展开为两种流失路径。土都在离开农田，速度、路径和后果却不相同。</p>
       </div>
 
       <article class="story-step data-step align-right" data-scene="6">
-        <div class="story-card light-card">
+        <div class="story-card">
           <p class="step-label">自然侵蚀</p>
           <h3>风与水持续搬运地表</h3>
           <p>2022年，东北黑土区108.75万平方公里土地中，有21.15万平方公里发生水土流失。</p>
@@ -142,7 +159,7 @@
       </article>
 
       <article class="story-step data-step align-right" data-scene="7">
-        <div class="story-card light-card">
+        <div class="story-card">
           <p class="step-label">侵蚀沟</p>
           <h3>缓慢流失最终留下肉眼可见的裂口</h3>
           <div class="headline-metrics">
@@ -154,7 +171,7 @@
       </article>
 
       <article class="story-step data-step align-right" data-scene="8">
-        <div class="story-card light-card">
+        <div class="story-card">
           <p class="step-label">人为盗采</p>
           <h3>机械改变了土离开农田的速度</h3>
           <p>自然侵蚀依附于地形与气候，以年为单位发生；盗采让黑土沿着道路和订单，在数日或数月内离开。</p>
@@ -169,7 +186,6 @@
 
     <section class="handoff story-step" data-scene="9">
       <div>
-        <p class="eyebrow">下一章</p>
         <h2>土被装上货车之后，去了哪里？</h2>
         <p>接下来，从吉林四起案件进入采挖、运输与销售网络。</p>
       </div>
@@ -178,7 +194,7 @@
 
     <section class="chapter-three" id="chapter-three" aria-labelledby="chapter-three-title">
       <header class="cases-intro">
-        <p class="chapter-number">第三章 / 03</p>
+        <p class="chapter-number">第三章</p>
         <h2 id="chapter-three-title">吉林四起案件<br><span>勾勒盗采地图</span></h2>
         <p>公安部2024年1月公布的八起破坏黑土资源犯罪典型案例中，吉林占四起。公开涉案泥炭量相加至少为<strong>6.18万立方米</strong>。</p>
       </header>
@@ -245,7 +261,7 @@
     <section class="chapter-four" id="chapter-four" aria-labelledby="chapter-four-title">
       <div class="flow-wrap" id="flow-interactive" data-flow-case="yongji">
         <header class="flow-intro">
-          <p class="chapter-number">第四章 / 04</p>
+          <p class="chapter-number">第四章</p>
           <h2 id="chapter-four-title">被挖走的土<br>卖到了哪里？</h2>
           <p>永吉的泥炭卖到了山东寿光。敦化案披露的销往地还包括河北、内蒙古和安徽。切换案件，看泥炭从吉林流向哪些地方。</p>
         </header>
@@ -294,7 +310,7 @@
     <section class="ledger-chapter" id="chapter-five" aria-labelledby="ledger-title">
       <div class="ledger-wrap">
         <header class="ledger-intro">
-          <p class="chapter-number">第五章 / 05</p>
+          <p class="chapter-number">第五章</p>
           <h2 id="ledger-title">黑土值多少钱？<br>三本账给出三种答案</h2>
           <p>同一批黑土，在不同环节被按不同方式计价，形成三本不能混为一谈的账。</p>
         </header>
@@ -385,7 +401,7 @@
       </div>
     </section>
     <section id="chapter-six" aria-labelledby="inquiry-title">
-      <header class="inq-head"><p class="chapter-number">第六章 / 06</p><h2 id="inquiry-title">盗采为什么难以被看见</h2></header>
+      <header class="inq-head"><p class="chapter-number">第六章</p><h2 id="inquiry-title">盗采为什么难以被看见</h2></header>
       <article id="patrol" class="inq-scroll"><div class="inq-stick"><small>01 / 巡查盲区</small><h3>找不到</h3><p>人工巡查一次能看清的，只是一小片地面。</p>
         <svg id="patrol-map" viewBox="0 0 480 310" tabindex="0" role="img" aria-label="东北地形示意，移动指针、轻触或按方向键移动巡查光束"><defs><pattern id="field" width="12" height="12" patternTransform="rotate(25)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#716d49"/><path d="M2 0v12 M5 0v12" stroke="#989367"/></pattern><clipPath id="beam"><circle cx="240" cy="155" r="32"/></clipPath></defs><g id="province-shapes"></g><g clip-path="url(#beam)"><use href="#province-shapes" class="lit"/><path d="M165 172l18 -8 8 14 -20 7z M304 139h18v9h-18z M311 150h14v5h-14z" fill="#ddad70"/></g><circle id="beam-edge" cx="240" cy="155" r="32" fill="none" stroke="#e4c68c"/><g class="inq-map-label"><text x="305" y="103">黑龙江</text><text x="273" y="190">吉林</text><text x="201" y="247">辽宁</text><text x="110" y="149">内蒙古</text></g></svg>
         <p class="patrol-key"><i aria-hidden="true"></i>黄色方块：盗采区域（示意）</p>
@@ -408,7 +424,7 @@
       <article id="inq-ruler"><small>司法解释 / 数量与面积</small><h3>入罪标准尺</h3><p>2025年施行的黑土地资源刑事司法解释把体积写进了入罪标准：在永久基本农田取黑土500立方米以上，或在永久基本农田以外的黑土地取黑土1000立方米以上，可达到非法占用农用地罪的相关数量标准。</p><label>土地类型 <select id="land-kind"><option value="500">永久基本农田</option><option value="1000">其他黑土地</option></select></label><p><label for="inq-amount">土方量</label> · <output id="amount-out" for="inq-amount"></output></p><div class="scale"><input id="inq-amount" type="range" min="0" max="1500" value="250" step="1"></div><p id="limit-out"></p><small>演示为司法解释中的数量、面积标准，二者不是换算关系。实际仍需结合土地性质、毁坏程度和案件证据判断。</small></article>
     </section>
     <section id="chapter-seven" aria-labelledby="farm-title">
-      <header class="farm-intro"><p class="chapter-number">第七章 / 07</p><h2 id="farm-title">被偷走的是黑土，<br>留在原地的是失去耕作能力的土地</h2><p>从一块田的地表，看到根系，再看到田埂之外。</p></header>
+      <header class="farm-intro"><p class="chapter-number">第七章</p><h2 id="farm-title">被偷走的是黑土，<br>留在原地的是失去耕作能力的土地</h2><p>从一块田的地表，看到根系，再看到田埂之外。</p></header>
       <article class="farm-act" id="farm-loss"><figure><figcaption>01 / 地表<span>五常案</span></figcaption><div class="farm-view" data-view="loss"></div><small>面积示意 · 每格 1 亩，90 格示其下限，「余」不另作估算。</small></figure><div class="farm-copy"><h3>挖走的是土，<br>失去的是田</h3><p>五常案中，公安机关扣押尚未销赃的泥炭土34464立方米，90余亩基本农田的种植条件遭到严重毁坏。黑土被挖走后，损失的不只是可以计算的土方量，还有原有的耕作层、土壤结构以及储存水分和养分的能力。</p><div class="farm-pair"><p>被扣押泥炭土<b>34464 <small>立方米</small></b></p><p>种植条件严重毁坏<b>90余 <small>亩</small></b></p></div><p class="farm-note">一个衡量被挖走的土，一个衡量失去耕作能力的土地。</p></div></article>
       <article class="farm-act" id="farm-roots"><figure><figcaption>02 / 耕作层<span>田间模拟侵蚀试验</span></figcaption><div class="farm-view" data-view="roots"></div><div class="farm-controls"><div class="farm-switch" aria-label="黑土层厚度"><button data-depth="30">30 厘米</button><button data-depth="10">10 厘米</button></div><label>黑土层厚度 <output id="farm-depth-out">30 厘米</output><input id="farm-depth" type="range" min="10" max="30" value="30"></label></div><small>根系、水分和养分均为示意，中间厚度不推算减产率。</small></figure><div class="farm-copy"><h3>根能扎进多深的黑土？</h3><p>相关研究显示，黑土层变薄对作物产量影响明显，<span class="farm-regional">区域性综合研究测算的平均减产幅度约为27%。</span>中国科学院东北地理与农业生态研究所开展的一项连续三年田间模拟侵蚀试验还发现，与30厘米黑土层相比，10厘米黑土层条件下玉米减产9%至22%，土壤速效氮和速效磷分别减少42%和36%。土层越薄，作物根系能够利用的水分和养分越少。</p><h4>田间试验 · 10 厘米与 30 厘米对照</h4><dl class="farm-measures"><div><dt>玉米产量下降</dt><dd>9%—22%</dd></div><div><dt>土壤速效氮下降</dt><dd>42%</dd></div><div><dt>土壤速效磷下降</dt><dd>36%</dd></div></dl><aside><h4>区域研究结果</h4><p>平均减产约 <b>27%</b>。这是另一项区域综合研究的结果，不与田间试验相加或换算。</p></aside><p class="farm-note">土层变薄，不只是少了一层土，而是缩小了作物根系能够利用的水肥空间。</p></div></article>
       <article class="farm-act" id="farm-pits"><figure><figcaption>03 / 田间道路<span>徐某等人盗土案</span></figcaption><div class="farm-view" data-view="pits"></div><div class="farm-controls"><label>降雨强度（示意）<input type="range" id="farm-rain" min="0" max="100" value="0"></label><label>农机行进位置<input type="range" id="farm-drive" min="0" max="100" value="0"></label><output id="farm-road-state" aria-live="polite">农机位于田间道路起点。</output></div><small>机制示意，非现场比例复原。</small></figure><div class="farm-copy"><h3>盗挖停了，坑边还在坍塌</h3><p>损失还可能继续扩散。徐某等人盗取黑土后留下三处深度超过8米的土坑，雨水冲刷使坑边继续坍塌，并危及村民出行。土坑不仅占用耕地，还会破坏排水、农机作业和田间道路，使原本连续的农田难以正常耕种。</p><p class="farm-note">三处土坑，深度均超过8米。</p></div></article>
@@ -416,7 +432,7 @@
       <div class="farm-end"><div class="farm-comparison"><div><small>挖走 / 示意</small><div class="farm-view" data-view="away"></div><b>机械剥离黑土</b></div><div><small>恢复 / 示意</small><div class="farm-view" data-view="back"></div><b>回填、重建耕层、持续培肥</b></div></div><h3>黑土可以按车运走，耕作能力却不能按车运回来。</h3><p>土填回去以后，耕地真的恢复了吗？</p></div>
     </section>
     <section id="chapter-eight" aria-labelledby="rc-title">
-      <header class="rc-intro"><p class="chapter-number">第八章 / 08</p><h2 id="rc-title">土填回去了，<br>耕地恢复了吗</h2><p>判决可以确定刑期、罚金、赔偿和修复责任，但土地是否恢复，还要看黑土有没有回填、土地能否重新耕种，以及地力能否持续。</p></header>
+      <header class="rc-intro"><p class="chapter-number">第八章</p><h2 id="rc-title">土填回去了，<br>耕地恢复了吗</h2><p>判决可以确定刑期、罚金、赔偿和修复责任，但土地是否恢复，还要看黑土有没有回填、土地能否重新耕种，以及地力能否持续。</p></header>
       <div class="rc-layout"><figure class="rc-field" data-field="court"><figcaption><span>修复证据链</span><b id="rc-caption">判决确定责任</b></figcaption>
         <svg viewBox="0 0 480 300" role="img" aria-label="农田剖面示意：判决不改变地表，出现种植记录后仍保留地下问号"><defs><pattern id="rc-grain" width="22" height="13" patternUnits="userSpaceOnUse"><path d="m2 5 4 1m7 5 3 -1" stroke="#b39977" opacity=".45"/></pattern><g id="rc-earth"><path d="M24 137l93 -47 336 47 -77 53z" fill="#81684e"/><path d="M24 137l352 53v76L24 210z" fill="#705940"/><path d="M376 190l77 -53v75l-77 54z" fill="#554a3c"/><path d="M24 157l352 54v55L24 210z" fill="url(#rc-grain)"/><path d="M24 137l352 53v20L24 157z" fill="#403d31"/><path d="M376 190l77 -53v20l-77 53z" fill="#302e28"/></g><g id="rc-shoot" fill="#9ca77a" stroke="#9ca77a"><path d="M0 0v-18m0 12q-13 -2 -15 -13 12 2 15 13m0 -5q4 -13 13 -14 -1 10 -13 14"/></g><g id="rc-plants"><use href="#rc-shoot" x="92" y="139"/><use href="#rc-shoot" x="138" y="146"/><use href="#rc-shoot" x="187" y="153"/><use href="#rc-shoot" x="237" y="160"/><use href="#rc-shoot" x="290" y="168"/><use href="#rc-shoot" x="343" y="175"/><use href="#rc-shoot" x="150" y="122"/><use href="#rc-shoot" x="201" y="129"/><use href="#rc-shoot" x="251" y="136"/><use href="#rc-shoot" x="300" y="143"/><use href="#rc-shoot" x="350" y="150"/></g><g id="rc-unknown" fill="#d0c7b7" font-size="22"><text x="105" y="200">?</text><text x="210" y="217">?</text><text x="315" y="233">?</text></g></defs>
         <use href="#rc-earth"/><path class="rc-hole" d="M104 136l59 -23 155 23 -53 31z" fill="#39342c" stroke="#ac8a69"/><g class="rc-doc"><path d="M56 25h56l12 13v59H56z" fill="#d2c6ac"/><path d="M66 48h45m-45 11h45m-45 11h28" stroke="#716451" stroke-width="3"/><text x="133" y="58" fill="#d7c19b">法院判决</text></g><use class="rc-grown" href="#rc-plants"/><use class="rc-query" href="#rc-unknown"/></svg><small>同一地块的状态示意，非现场复原。</small></figure>
@@ -432,12 +448,49 @@
       <article data-rc="check"><small>04 / 对照证据</small><h3>你认为土地恢复到了哪一步？</h3><div class="rc-switch" data-pick="claim" aria-label="核对判断"><button data-key="soil">黑土回来了</button><button data-key="crop">庄稼种下了</button><button data-key="yield">耕地恢复了</button></div><div data-set="claim" data-key="soil"><h4>黑土回来了</h4><p><b>五常 · 已有公开证据</b><br>公开报道显示涉案农田已经回填。</p><p><b>扎赉特旗 · 部分完成</b><br>903.4立方米已经回填，售出的2525立方米无法追回。</p></div><div data-set="claim" data-key="crop"><h4>庄稼种下了</h4><p><b>五常 · 已有公开证据</b><br>公开报道显示已经重新种上庄稼。</p><p><b>扎赉特旗 · 公开资料未披露</b><br>本章材料未提供原耕地恢复种植的证据。</p></div><div data-set="claim" data-key="yield"><h4>耕地恢复了</h4><p><b>两案 · 不能据此判断</b><br>公开资料未披露足以证明土壤质量、复垦验收和持续产能已完全恢复的证据。</p></div></article>
       <article data-rc="audit"><small>05 / 耕地恢复体检表</small><h3>地表之下，哪些还要查？</h3><dl class="rc-audit"><div><dt>土层是否按照合理顺序重建</dt><dd>公开资料未披露</dd></div><div><dt>耕层厚度是否达到要求</dt><dd>公开资料未披露</dd></div><div><dt>土壤有机质和养分是否恢复</dt><dd>公开资料未披露</dd></div><div><dt>排水、道路和农机作业是否正常</dt><dd>公开资料未披露</dd></div><div><dt>是否通过复垦验收</dt><dd>公开资料未披露</dd></div><div><dt>作物能否连续稳定生长</dt><dd>公开资料未披露</dd></div></dl></article></div></div>
       <footer class="rc-end"><small>五常案 / 地表已复种，地下仍待验证</small><svg viewBox="0 80 480 200" role="img" aria-label="重新长出庄稼的农田，地下仍有问号"><use href="#rc-earth"/><use href="#rc-plants"/><use href="#rc-unknown"/></svg><h3>回填可以按立方米记录，<br>恢复却要用土壤质量和持续产能证明。</h3></footer></section>
+    <section id="chapter-nine" aria-labelledby="keep-title">
+      <div class="keep-band">
+        <p class="chapter-number">第九章</p><h2 id="keep-title">如何让黑土留在原地</h2>
+        <p class="keep-lead">一块被盗挖的农田，即使重新填上泥土，也未必能够恢复原有的生产能力。比事后修复更迫切的，是在黑土离开农田之前守住它。</p>
+        <div class="keep-grid">
+          <div class="keep-lab">
+            <canvas id="soil-stack" width="1200" height="460" role="img" aria-label="一立方米土方与人物等距示意"></canvas>
+            <div class="keep-tabs" id="fine-mode"><button aria-pressed="true">非法出售者</button><button aria-pressed="false">明知而购买者</button></div>
+            <div class="keep-input">
+              <div id="sell"><label for="keep-volume">非法出售体积 <output id="keep-volume-out">1 立方米</output></label><input id="keep-volume" type="range" min="1" max="100" step="1" value="1"><div id="keep-ticks" aria-label="快捷体积（立方米）"><button>1</button><button>5</button><button>10</button><button>50</button><button>100</button></div></div>
+              <div id="buy" hidden><label>假设货值 <input id="keep-price" type="number" min="0.01" value="1000" step="0.01" inputmode="decimal"> 元</label><small>仅作计算示例，不代表市场价格。</small></div>
+            </div>
+            <div class="keep-fine" aria-live="polite">法定罚款区间 <output id="keep-total">500—5,000 元</output><div id="keep-seize">同时没收非法出售的黑土和违法所得。</div></div>
+            <small>法定罚款区间模拟，具体处罚以实际案件认定为准。</small>
+          </div>
+          <div class="keep-copy"><h3>一立方米黑土，<br>违法成本有多高？</h3>
+            <p id="policy-law">2022年8月1日，《中华人民共和国黑土地保护法》正式施行，将盗挖、滥挖和非法买卖黑土明确列为禁止行为。对于非法出售黑土的行为，除没收非法出售的黑土和违法所得外，每立方米还将面临500元至5000元罚款；明知是非法出售的黑土仍然购买的，除没收黑土外，还将面临货值金额1倍至3倍的罚款。</p>
+            <p><span id="policy-local">作为黑土地保护的重要省份，吉林早在2018年便施行《吉林省黑土地保护条例》。</span><span id="policy-joint">2023年，吉林省自然资源厅等七部门联合印发《吉林省黑土地保护执法实施办法》，进一步明确部门监管职责。</span><span id="policy-market">2025年12月，吉林省又部署为期6个月的专项整治行动，将非法开采泥炭、盗挖黑土以及通过网络交易平台和商品交易市场非法买卖黑土、泥炭等行为列为查处重点。</span></p>
+          </div>
+        </div>
+        <div id="keep-years" class="keep-tabs" aria-label="保护政策时间轴">
+          <button><svg viewBox="0 0 32 32"><path d="M2 14l14-8 14 8-14 11zM7 17l14-8M12 21l14-10M18 23l10-8"/></svg>2018年</button>
+          <button><svg viewBox="0 0 32 32"><path d="M6 3h14l6 6v20H6zM19 3v7h7M10 15h12M10 20h12M10 25h7"/></svg>2022年8月1日</button>
+          <button><svg viewBox="0 0 32 32"><path d="M16 4L27 10V22L16 28 5 22V10zM16 4V28M5 10L27 22M5 22L27 10"/><g fill="currentColor"><circle cx="16" cy="4" r="2"/><circle cx="27" cy="10" r="2"/><circle cx="27" cy="22" r="2"/><circle cx="16" cy="28" r="2"/><circle cx="5" cy="22" r="2"/><circle cx="5" cy="10" r="2"/><circle cx="16" cy="16" r="2"/></g></svg>2023年</button>
+          <button><svg viewBox="0 0 32 32"><path d="M3 11l4-7h18l4 7q-3 6-7 1-3 5-6 0-3 5-6 0-4 5-7-1M6 15v8h20v-8M6 26v4m4-4v4m4-4v4m4-4v4m4-4v4m4-4v4"/></svg>2025年12月</button>
+        </div><div id="keep-policy" aria-live="polite"></div>
+      </div>
+      <div class="keep-band keep-agro"><div class="keep-grid">
+        <div class="keep-lab"><div class="keep-tabs" id="keep-topic"><button aria-pressed="true">保护性耕作</button><button aria-pressed="false">耕地质量监测</button></div>
+          <canvas id="keep-fields" width="1200" height="640" role="img" aria-label="裸露农田与秸秆覆盖农田的风雨对照"></canvas>
+          <div id="keep-weather"><div class="keep-actions"><button id="keep-mulch">一键覆盖秸秆</button><button id="keep-rain">模拟降雨</button><button id="keep-wind">模拟刮风</button><button id="keep-reset">重新体验</button></div><output id="weather-result" aria-live="polite">可将右侧秸秆拖到田面上。</output><small>机制示意，非实际监测结果。</small></div>
+          <div id="keep-monitor" hidden><div class="keep-tabs" id="keep-counts"><button>耕地质量长期定位监测点<br>1215个</button><button>调查评价点<br>1.12万个</button></div><small>吉林省农业农村厅，2025年12月公布。数量示意，非实际地理分布。</small><button id="keep-lens" aria-pressed="false">局部放大</button></div>
+        </div>
+        <div class="keep-copy"><h3>给黑土地盖上一层被子</h3><p>守住黑土，还要让留下的土地能够持续种粮。在吉林梨树县，秸秆覆盖、免耕少耕和轮作养地等保护性耕作措施逐渐推广，减少耕作扰动和水土流失。与此同时，吉林省农业农村厅2025年12月公布的数据显示，全省已设立耕地质量长期定位监测点1215个、调查评价点1.12万个，持续跟踪耕地质量变化。</p><aside>秸秆覆盖能够缓冲雨滴冲击，减少土壤受到的风蚀和水蚀。<br>保护性耕作还包括免耕少耕、轮作养地等措施。</aside></div>
+      </div></div>
+      <div class="keep-ending" id="keep-ending"><p>从一处盗采现场，到跨越数省的销售网络，再到判决之后漫长的土地修复，追踪黑土的去向，最终仍要回到它最初所在的地方。</p>
+        <div class="keep-land"><canvas id="keep-season" width="1800" height="600" aria-label="玉米的四季生长与秸秆还田示意"></canvas><button id="keep-seed">点击种下一粒种子</button><span id="keep-season-name" aria-live="polite"></span></div>
+        <div class="keep-actions"><button id="keep-skip">跳过动画</button><button id="keep-replay">重新播放</button></div>
+        <p class="keep-last"><strong>黑土去哪了？</strong>这个问题最好的答案，或许是它依然留在脚下的农田里，支撑着下一季、下一年，以及更久以后的收成。</p>
+        <div class="keep-foot"><a href="#top">回到开篇</a><details><summary>数据来源</summary><p>中国科学院《东北黑土地白皮书（2020）》、相关期刊监测研究、水利部《2022年中国水土保持公报》、公安部破坏黑土资源犯罪典型案例。案件来源见各章。</p><p>《中华人民共和国黑土地保护法》《吉林省黑土地保护条例》《吉林省黑土地保护执法实施办法》、吉林省2025年12月专项整治部署、吉林省农业农村厅2025年12月公布的耕地质量监测数据。</p></details></div>
+      </div>
+    </section>
   </main>
-
-  <footer>
-    <p>数据来源：中国科学院《东北黑土地白皮书（2020）》、相关期刊监测研究、水利部《2022年中国水土保持公报》、公安部破坏黑土资源犯罪典型案例。</p>
-    <p>本页面呈现第一至第八板块交互原型。</p>
-  </footer>
 
   <div class="loading-screen" id="loading-screen">
     <div class="soil-loader"><span></span></div>
@@ -468,5 +521,7 @@
   <script type="module" src="./investigation.js"></script>
   <script type="module" src="./farmland.js"></script>
   <script type="module" src="./recovery.js"></script>
+  <script type="module" src="./keep.js"></script>
+  <script src="./chapter-nav.js" defer></script>
 </body>
 </html>

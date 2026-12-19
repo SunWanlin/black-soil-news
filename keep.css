@@ -1,0 +1,69 @@
+#chapter-nine{position:relative;z-index:4;background:#211f1c;color:#f5f3ed;line-height:1.75;scroll-margin-top:48px}
+#chapter-nine *{box-sizing:border-box;letter-spacing:0}
+#chapter-nine [hidden]{display:none}
+#chapter-nine .keep-band{padding:34px max(6%,calc((100% - 1200px)/2));border-top:1px solid #605747}
+#chapter-nine .chapter-number{margin:0 0 6px}
+#chapter-nine :is(h2,h3){margin:0 0 14px}
+#chapter-nine .keep-lead{max-width:900px;font-size:18px;margin:0 0 16px}
+#chapter-nine .keep-grid{display:grid;grid-template-columns:55fr 41fr;gap:4%;align-items:center}
+#chapter-nine .keep-grid>*{min-width:0}
+#chapter-nine .keep-copy p{font:400 15px/1.9 var(--chapter-sans);margin:12px 0;color:#d4d3ca}
+#chapter-nine .keep-copy .marked{color:#f3d292;text-decoration:underline;text-decoration-color:#8b7149;text-underline-offset:5px}
+#chapter-nine .keep-copy aside{color:#d4be8b;border-left:2px solid #927446;padding-left:16px;margin-top:28px;font-size:15px}
+#chapter-nine canvas{display:block;width:100%;height:auto;position:static;max-width:100%}
+#chapter-nine .keep-lab{font-size:15px}
+#chapter-nine .keep-tabs,#chapter-nine .keep-actions,#keep-ticks{display:flex;align-items:stretch;justify-content:center;gap:6px}
+#chapter-nine :is(button,summary,a){font:inherit;cursor:pointer;border:0;color:#dfded1;background:transparent;padding:6px 10px;min-height:38px;line-height:1.45}
+#chapter-nine button{border-bottom:1px solid #696353}
+#chapter-nine .keep-tabs button{flex:1;min-width:0}
+#chapter-nine :is(button,summary,a):hover,#chapter-nine button[aria-pressed=true]{color:#f5cf81;border-color:currentColor;background:#ffffff08}
+#chapter-nine button:active{background:#ffffff16}
+#chapter-nine :focus-visible{outline:2px solid #ebcb85;outline-offset:2px}
+#chapter-nine small,#weather-result{display:block;font-size:13px;color:#bdbab0}
+#chapter-nine .keep-input{min-height:100px;padding-top:8px}
+#chapter-nine input{accent-color:#dbb86c}
+#keep-volume{display:block;width:100%;margin:0;min-height:24px}
+#keep-volume-out{float:right;color:#f1d192}
+#keep-ticks{justify-content:space-between}
+#keep-ticks button{min-height:32px;padding:3px 9px;border:0;font-variant-numeric:tabular-nums}
+#keep-price{font:inherit;width:10em;max-width:60%;padding:6px 10px;background:#171715;border:1px solid #9c8e73;color:#fff}
+#keep-total{display:inline-block;color:#f18a73;font-weight:700;font-size:24px;line-height:1.4;margin-left:.5em;overflow-wrap:anywhere}
+#chapter-nine .keep-fine{font-variant-numeric:tabular-nums}
+#keep-years{margin-top:20px;border-top:1px solid #756650}
+#keep-years button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px}
+#keep-years svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
+#keep-policy{min-height:48px;padding:11px 0;text-align:center;color:#d9cbb5;font-size:15px}
+#chapter-nine .keep-agro{display:grid;align-content:center;min-height:76vh;background:#1b201a}
+#keep-fields{touch-action:pan-y;cursor:grab}
+#keep-weather,#keep-monitor{min-height:136px;text-align:center}
+#keep-weather .keep-actions{flex-wrap:wrap;margin-bottom:8px}
+#keep-monitor small{margin-top:6px}
+#chapter-nine .keep-ending{text-align:center;padding:36px 0 20px;background:#191b16}
+#chapter-nine .keep-ending>p{max-width:720px;padding:0 20px;margin:0 auto 20px;font-size:18px;line-height:1.9;text-wrap:balance}
+#chapter-nine .keep-land{position:relative}
+#chapter-nine #keep-season{height:min(42vh,440px)}
+#chapter-nine #keep-seed{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);padding:55px 12px 0;white-space:nowrap;border:0;color:white;text-shadow:0 1px 4px #17120e;background:none}
+#keep-season-name{position:absolute;left:7%;top:9%;color:#25211e;font-weight:bold}
+#chapter-nine .keep-ending .keep-actions{font-size:14px;margin:8px auto 18px}
+#chapter-nine .keep-last strong{display:block;font:800 72px/1.15 var(--chapter-serif);margin-bottom:12px}
+#chapter-nine .keep-foot{display:flex;justify-content:center;border-top:1px solid #464639;gap:24px;padding-top:10px;position:relative;font-size:14px}
+#chapter-nine .keep-foot a{text-decoration:none}
+#chapter-nine .keep-foot details[open]{max-width:65%;text-align:left}
+#chapter-nine .keep-foot details p{color:#c3c1b6}
+@media(max-width:900px){
+  #chapter-nine .keep-band{padding:40px 5% 26px}
+  #chapter-nine .keep-grid{grid-template-columns:100%;gap:12px}
+  #chapter-nine .keep-copy{grid-row:1}
+  #chapter-nine .keep-agro{min-height:0}
+  #chapter-nine #keep-years{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  #keep-years button{font-size:14px;padding:4px;gap:5px}
+  #chapter-nine .keep-lab{font-size:14px}
+  #chapter-nine .keep-lab button{padding:6px;min-height:40px}
+  #chapter-nine .keep-input{min-height:108px}
+  #chapter-nine #keep-total{font-size:20px}
+  #chapter-nine #keep-season{height:260px}
+  #chapter-nine .keep-last strong{font-size:46px}
+  #chapter-nine .keep-ending>p{font-size:16px}
+  #keep-weather,#keep-monitor{min-height:164px}
+  #chapter-nine .keep-foot{gap:0}
+}
