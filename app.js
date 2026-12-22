@@ -334,6 +334,7 @@ function updateStoryChapter(index) {
 }
 
 let openingShot='field';
+let activeExplorer = null;
 function setTargetForScene(index, shot = '') {
   openingShot=shot;
   activeScene = index;
@@ -383,12 +384,94 @@ function setTargetForScene(index, shot = '') {
   if (shot === 'field') Object.assign(targetCamera,{x:6,y:10,z:9});
   if (shot === 'grain' || shot === 'policy') Object.assign(targetCamera,{x:5,y:3,z:9});
   if (index === 0 && !shot) targetTopScale=.55;
+  if (activeExplorer) {
+    Object.assign(targetCamera, { x: 7.4, y: 3.1, z: 9 });
+    targetLook.set(0, -.6, 0);
+    targetWorldRotation = activeExplorer.angle;
+    const scale = activeExplorer.element.querySelector("[data-soil-scale]");
+    if (scale) scale.textContent = scaleValue.textContent;
+  }
 }
 
 const steps = [...document.querySelectorAll(".story-step")];
+const explorers = [...document.querySelectorAll(".soil-explorer")].map(element => {
+  const stage = element.querySelector(".soil-drag");
+  const picker = element.querySelector(".soil-picker");
+  const panels = [...element.querySelectorAll("[data-view]")];
+  const explorer = { element, stage, scene: Number(element.dataset.scene), angle: 0 };
+  const buttons = panels.map(panel => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = panel.querySelector(".step-label").textContent;
+    button.setAttribute("aria-controls", panel.id);
+    picker.append(button);
+    return button;
+  });
+  function select(panel) {
+    explorer.scene = Number(panel.dataset.view);
+    panels.forEach((item, i) => {
+      item.inert = item !== panel;
+      buttons[i].setAttribute("aria-pressed", String(item === panel));
+    });
+    if (activeExplorer === explorer) setTargetForScene(explorer.scene);
+  }
+  buttons.forEach((button, i) => button.addEventListener("click", () => select(panels[i])));
+  function rotate(delta, reset = false) {
+    const next = reset ? 0 : THREE.MathUtils.clamp(explorer.angle + delta, -1.25, 1.25);
+    if (activeExplorer === explorer) targetWorldRotation += next - explorer.angle;
+    explorer.angle = next;
+  }
+  let drag = null;
+  stage.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || activeExplorer !== explorer) return;
+    drag = { id: event.pointerId, x: event.clientX };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointermove", event => {
+    if (event.pointerId !== drag?.id) return;
+    rotate((event.clientX - drag.x) * .009);
+    drag.x = event.clientX;
+  });
+  stage.addEventListener("lostpointercapture", event => {
+    if (event.pointerId === drag?.id) drag = null;
+  });
+  element.querySelectorAll("[data-rotate]").forEach(button => button.addEventListener("click", () => {
+    const direction = Number(button.dataset.rotate);
+    rotate(direction * .32, direction === 0);
+  }));
+  select(panels[0]);
+  picker.hidden = false;
+  element.querySelector(".soil-view-tools").hidden = false;
+  element.classList.add("ready");
+  return explorer;
+});
+
+function centerStep() {
+  return steps.find(step => {
+    const rect = step.getBoundingClientRect();
+    return rect.top <= innerHeight * .5 && rect.bottom > innerHeight * .5;
+  });
+}
+
+function updateExplorer(step = centerStep()) {
+  const next = explorers.find(explorer => explorer.element === step) ?? null;
+  if (next !== activeExplorer) {
+    activeExplorer = next;
+    document.body.classList.toggle("soil-exploring", Boolean(next));
+    if (next) setTargetForScene(next.scene);
+    else if (step) setTargetForScene(Number(step.dataset.scene), step.dataset.shot);
+  }
+  return next;
+}
+
 const observer = new IntersectionObserver((entries) => {
+  const centered = centerStep();
+  if (updateExplorer(centered)) return;
   const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-  if (visible) setTargetForScene(Number(visible.target.dataset.scene), visible.target.dataset.shot);
+  const step = visible?.target;
+  if (step && !step.classList.contains("soil-explorer")) {
+    setTargetForScene(Number(step.dataset.scene), step.dataset.shot);
+  }
 }, { threshold: [0.25, 0.5, 0.72], rootMargin: "-18% 0px -18% 0px" });
 steps.forEach(step => observer.observe(step));
 
@@ -406,38 +489,64 @@ policy.querySelectorAll('.policy-copy > *').forEach(item => {
 });
 const openingColor = new THREE.Color(0x353d30);
 const chapterColor = scene.background.clone();
+const grain = document.querySelector('#grain');
+const harvest = document.querySelector('#harvest-art');
 function frameOpening() {
   const mobile = innerWidth <= 800;
+  const { top, bottom } = grain.getBoundingClientRect();
+  const visible = Math.min(innerHeight - top, bottom) / innerHeight;
+  // Crossfade on the same backdrop without moving the illustration against the scroll.
+  const handoff = mobile ? Math.min(innerHeight - harvest.getBoundingClientRect().top, bottom) / innerHeight : visible;
+  const soilFade = reducedMotion ? Number(handoff >= (mobile ? .25 : .5))
+    : THREE.MathUtils.smoothstep(handoff, mobile ? .08 : .22, mobile ? .38 : .64);
+  const harvestFade = mobile ? 1 : reducedMotion ? soilFade : THREE.MathUtils.smoothstep(visible, .39, .76);
+  canvas.style.opacity = 1 - soilFade;
+  harvest.style.opacity = harvestFade;
   const distance = document.querySelector('#story').getBoundingClientRect().bottom / innerHeight;
   let blend = THREE.MathUtils.clamp((distance - .05) / .85, 0, 1);
   blend = reducedMotion ? Number(blend >= .5) : blend * blend * (3 - 2 * blend);
   document.documentElement.style.setProperty('--opening-opacity', blend);
   // Offset the projection rather than moving the canvas, so the model remains continuous.
-  camera.setViewOffset(innerWidth, innerHeight, -(mobile ? 0 : .255) * innerWidth * blend,
-    -(mobile ? .18 : -.035) * innerHeight * blend, innerWidth, innerHeight);
-  camera.zoom = THREE.MathUtils.lerp(1, Math.min(mobile ? .68 : .76, innerWidth / innerHeight * (mobile ? .75 : .365)), blend);
+  if (activeExplorer) {
+    const stage = activeExplorer.stage.getBoundingClientRect();
+    camera.setViewOffset(innerWidth, innerHeight, innerWidth / 2 - stage.left - stage.width / 2,
+      innerHeight / 2 - stage.top - stage.height / 2, innerWidth, innerHeight);
+    camera.zoom = Math.min(stage.width / innerHeight * (mobile ? .89 : .95),
+      stage.height / innerHeight * 1.04);
+  } else {
+    camera.setViewOffset(innerWidth, innerHeight, -(mobile ? 0 : .255) * innerWidth * blend,
+      -(mobile ? .18 : -.035) * innerHeight * blend, innerWidth, innerHeight);
+    camera.zoom = THREE.MathUtils.lerp(1, Math.min(mobile ? .68 : .76, innerWidth / innerHeight * (mobile ? .75 : .365)), blend);
+  }
   camera.updateProjectionMatrix();
   scene.background.copy(chapterColor).lerp(openingColor, blend);
   scene.fog.color.copy(scene.background);
 }
 window.addEventListener("scroll", () => {
+  updateExplorer();
   frameOpening();
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const ratio = max > 0 ? window.scrollY / max : 0;
   progressFill.style.width = `${Math.min(100, ratio * 100)}%`;
 }, { passive: true });
 
-document.querySelectorAll("[data-erosion]").forEach(button => {
+const erosionButtons = [...document.querySelectorAll("[data-erosion]")];
+function syncErosion() {
+  const windMode = erosionMode === "wind";
+  rain.visible = waterRunoff.visible = gullies.visible = !windMode;
+  wind.visible = windScours.visible = windMode;
+  statusTitle.textContent = windMode ? "风力侵蚀 7.66万平方公里" : "水力侵蚀 13.49万平方公里";
+  statusDetail.textContent = windMode ? "风从裸露地表持续带走细颗粒土壤" : "降雨形成径流，沟壑随时间扩展";
+}
+erosionButtons.forEach(button => {
+  button.setAttribute("aria-pressed", String(button.classList.contains("active")));
   button.addEventListener("click", () => {
     erosionMode = button.dataset.erosion;
-    document.querySelectorAll("[data-erosion]").forEach(item => item.classList.toggle("active", item === button));
-    rain.visible = erosionMode === "water";
-    waterRunoff.visible = erosionMode === "water";
-    gullies.visible = erosionMode === "water";
-    wind.visible = erosionMode === "wind";
-    windScours.visible = erosionMode === "wind";
-    statusTitle.textContent = erosionMode === "water" ? "水力侵蚀 13.49万平方公里" : "风力侵蚀 7.66万平方公里";
-    statusDetail.textContent = erosionMode === "water" ? "降雨形成径流，沟壑随时间扩展" : "风从裸露地表持续带走细颗粒土壤";
+    erosionButtons.forEach(item => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    syncErosion();
   });
 });
 
@@ -451,11 +560,13 @@ motionToggle.addEventListener("click", () => {
 
 function resize() {
   camera.aspect = window.innerWidth / window.innerHeight;
+  updateExplorer();
   frameOpening();
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 800 ? 1.35 : 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
   setTargetForScene(activeScene, openingShot);
+  frameOpening();
 }
 window.addEventListener("resize", resize);
 
@@ -547,6 +658,7 @@ function animate() {
 }
 
 setTargetForScene(0,'field');
+updateExplorer();
 frameOpening();
 animate();
 requestAnimationFrame(() => setTimeout(() => loading.classList.add("hidden"), 650));

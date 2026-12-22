@@ -57,7 +57,7 @@ body {
   background: var(--ink);
   font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   letter-spacing: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 button, a { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--wheat); outline-offset: 4px; }
@@ -89,7 +89,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--wheat); outline
 .pause-icon::before, .pause-icon::after { content: ""; position: absolute; top: 3px; bottom: 3px; width: 1px; background: currentColor; }
 .pause-icon::before { left: 4px; } .pause-icon::after { right: 4px; }
 
-.scene-shell { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #6e7a68; }
+.scene-shell { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #353d30; }
 .scene-shell { transition: opacity .65s ease, visibility .65s ease; }
 body.maps-active .scene-shell { opacity: 0; visibility: hidden; }
 #soil-canvas { display: block; width: 100%; height: 100%; }
@@ -143,6 +143,12 @@ main { position: relative; z-index: 2; }
 .story-step { min-height: 100vh; position: relative; }
 .prelude-step { width: var(--content); margin: auto; display: flex; align-items: center; padding: 88px 0; }
 .prelude-step > div { width: min(46%, 520px); }
+#grain { justify-content: space-between; }
+#harvest-art { width: 52%; height: auto; max-height: 78vh; object-fit: contain; display: block; position: relative; pointer-events: none; }
+@media(max-width:800px){
+  #policy #grain { flex-direction:column; justify-content:center; gap:16px; padding:80px 0 36px; }
+  #harvest-art { width:100%; max-height:48vh; align-self:center; }
+}
 .prelude-step h2 { margin: 0 0 22px; font: 700 52px/1.2 "Noto Serif SC","Songti SC",serif; text-wrap: balance; }
 .grain-share { display: inline-block; padding-inline: .08em; font: 600 2.2em/1 Georgia,serif; color: var(--wheat); white-space: nowrap; vertical-align: -.06em; }
 .prelude-step p:not(.chapter-number) { color: #e9e6d9; line-height: 1.9; max-width: 32em; }
@@ -528,3 +534,59 @@ footer { position: relative; z-index: 3; padding: 48px max(24px, calc((100vw - 1
 }
 
 body.reduced-motion .flow-route { animation-play-state: paused; }
+
+.soil-explorer { width: var(--content); margin: auto; min-height: auto; }
+.soil-explorer-layout { display: grid; gap: 24px; padding: 76px 0 56px; }
+.soil-explorer.ready .soil-explorer-layout {
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+}
+@media (min-width: 801px) and (min-height: 740px) {
+  .soil-explorer.ready::after { content: ""; display: block; height: 32svh; }
+  .soil-explorer.ready .soil-explorer-layout { position: sticky; top: 0; }
+}
+.soil-view { display: none; }
+.soil-explorer.ready .soil-view { display: grid; align-self: center; }
+.soil-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--paper); font-size: 12px; }
+.soil-legend span::before {
+  content: ""; display: inline-block; width: 9px; height: 9px;
+  margin-right: 7px; background: #32261e; border: 1px solid #ddca9b;
+}
+.soil-legend span:nth-child(2)::before { background: #79513a; }
+.soil-legend span:nth-child(3)::before { background: #b48555; }
+.soil-drag { min-width: 0; height: clamp(270px, 58svh, 540px); cursor: grab; touch-action: pan-y pinch-zoom; }
+.soil-drag:active { cursor: grabbing; }
+.soil-picker:not([hidden]), .soil-view-tools:not([hidden]), .soil-rotation { display: flex; flex-wrap: wrap; gap: 6px; }
+.soil-view-tools { justify-content: space-between; align-items: center; color: var(--paper); }
+.soil-view-tools small { color: var(--paper); }
+.soil-view-tools strong { color: var(--wheat); }
+.soil-rotation button, .soil-picker button {
+  min-height: 44px; padding: 6px 10px; border: 1px solid #bbb7a1;
+  background: #24271f; color: var(--paper); cursor: pointer;
+}
+.soil-rotation button { min-width: 44px; font-size: 20px; }
+.soil-picker button, .soil-view-tools { font-size: 15px; }
+.soil-picker button[aria-pressed="true"] { color: #1b1d16; background: var(--wheat); border-color: var(--wheat); }
+.soil-picker button[aria-pressed="false"]:hover, .soil-rotation button:hover { background: #444935; }
+.soil-explorer.ready .soil-panels { display: grid; }
+.soil-explorer.ready .soil-panels > article { grid-area: 1 / 1; min-width: 0; }
+.soil-panels > article[inert] { visibility: hidden; }
+.soil-explorer .story-card { width: 100%; }
+#top > #chapter-one .soil-explorer .story-card h3 { font-size: 44px; }
+#top > #chapter-one .soil-explorer .story-card p:not(.step-label) { font-size: 19px; line-height: 1.8; }
+#top > #chapter-one .soil-explorer .story-card .step-label { font-size: 14px; }
+.soil-explorer :is(.metric-row,.stat-line) span { font-size: 15px; }
+.soil-explorer .metric-row strong { font-size: 48px; }
+.soil-explorer .stat-line strong { font-size: 42px; }
+.soil-explorer .loss-meter { font-size: 12px; }
+body.soil-exploring :is(.scene-status, .scene-shell .soil-layer-label, .scene-shell .scale-label, .scene-shell .comparison-label) { display: none; }
+
+@media (max-width: 800px) {
+  .soil-explorer.ready .soil-explorer-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 120px 0 32px; min-height: auto; }
+  .soil-drag { height: clamp(230px, 34svh, 360px); }
+  .soil-explorer .story-card { padding: 22px 0; background: transparent; backdrop-filter: none; }
+  #top > #chapter-one .soil-explorer .story-card h3 { font-size: 32px; }
+  #top > #chapter-one .soil-explorer .story-card p:not(.step-label) { font-size: 17px; }
+}

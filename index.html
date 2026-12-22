@@ -75,12 +75,12 @@
       <article class="story-step prelude-step" data-scene="0" data-shot="field"><div>
         <h2 id="policy-title">一片土为何被写进国家议程</h2>
         <p>严守耕地红线，是我国保障粮食安全的宏观战略底线。长久以来，耕地数量红线受到高度重视，耕地保有量、永久基本农田保护等刚性约束政策持续落地。在这一背景下，东北黑土地的保护尤为关键。</p>
-        <a href="#grain" class="prelude-link">进入土层 ↓</a>
+        <a href="#grain" class="prelude-link">走进东北粮仓 ↓</a>
       </div></article>
       <article id="grain" class="story-step prelude-step" data-scene="0" data-shot="grain"><div>
-        <p class="chapter-number">东北粮仓 / 土层剖面</p>
+        <p class="chapter-number">东北粮仓 / 玉米与大豆</p>
         <p>作为世界四大黑土区之一，东北黑土有机质含量高、生产潜力突出，被称为“黄金玉米带”“大豆之乡”，粮食产量约占全国的<strong class="grain-share">1/4</strong>，是保障我国商品粮供给的核心载体。</p>
-      </div></article>
+      </div><canvas id="harvest-art" width="1600" height="1440" role="img" aria-label="两穗籽粒饱满的金黄玉米，旁边是结满豆荚的大豆枝条和散落的黄豆。"></canvas></article>
       <article class="story-step prelude-step" data-scene="0" data-shot="policy"><div>
         <p class="chapter-number">吉林梨树 / 2020 年 7 月 22 日</p>
         <h2>耕地中的大熊猫</h2>
@@ -104,7 +104,24 @@
         <p>我国东北黑土地约占全球黑土区总面积的12%。面积之外，更紧迫的变量是厚度。</p>
       </div>
 
-      <article class="story-step data-step align-left" data-scene="2">
+      <div class="story-step soil-explorer" id="soil-profile" data-scene="2">
+        <div class="soil-explorer-layout">
+          <div class="soil-view">
+            <div class="soil-legend"><span>富含有机质的耕作层</span><span>保水犁底层</span><span>不利于作物生长的自然土层</span></div>
+            <div class="soil-drag" role="group" aria-label="拖动观察土层剖面"></div>
+            <div class="soil-view-tools" hidden>
+              <div class="soil-rotation" role="group" aria-label="旋转土层剖面">
+                <button type="button" data-rotate="-1" aria-label="向左旋转" title="向左旋转">↶</button>
+                <button type="button" data-rotate="1" aria-label="向右旋转" title="向右旋转">↷</button>
+                <button type="button" data-rotate="0" aria-label="重置视角" title="重置视角">⟳</button>
+              </div>
+              <span><small>黑土层厚度</small> <strong data-soil-scale>43.65 cm</strong></span>
+            </div>
+          </div>
+          <div class="soil-reading">
+            <div class="soil-picker" role="group" aria-label="土层厚度内容" hidden></div>
+            <div class="soil-panels">
+      <article id="soil-cut" data-view="2">
         <div class="story-card">
           <p class="step-label">把地表切开</p>
           <h3>黑土不是一个平面，而是一层会被消耗的土壤</h3>
@@ -115,7 +132,7 @@
         </div>
       </article>
 
-      <article class="story-step data-step align-left" data-scene="3">
+      <article id="soil-alert" data-view="3">
         <div class="story-card">
           <p class="step-label">厚度警戒</p>
           <h3>部分吉林黑土已薄到不足30厘米</h3>
@@ -127,7 +144,7 @@
         </div>
       </article>
 
-      <article class="story-step data-step align-left" data-scene="4">
+      <article id="soil-loss" data-view="4">
         <div class="story-card">
           <p class="step-label">近40年变化</p>
           <h3>吉林黑土层平均减薄23.65厘米</h3>
@@ -137,6 +154,10 @@
           </div>
         </div>
       </article>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="chapter chapter-two" id="chapter-two" aria-labelledby="chapter-two-title">
@@ -146,7 +167,7 @@
         <p>镜头从土层剖面缓缓拉远，同一块土地展开为两种流失路径。土都在离开农田，速度、路径和后果却不相同。</p>
       </div>
 
-      <article class="story-step data-step align-right" data-scene="6">
+      <article id="soil-comparison" class="story-step data-step align-right" data-scene="6">
         <div class="story-card">
           <p class="step-label">自然侵蚀</p>
           <h3>风与水持续搬运地表</h3>
@@ -522,6 +543,7 @@
   <script type="module" src="./farmland.js"></script>
   <script type="module" src="./recovery.js"></script>
   <script type="module" src="./keep.js"></script>
+  <script type="module" src="./harvest.js"></script>
   <script src="./chapter-nav.js" defer></script>
 </body>
 </html>
