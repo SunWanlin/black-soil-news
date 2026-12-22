@@ -38,35 +38,121 @@ for(let k=1;k<7;k++) for(let j=0;j<3;j++) {
   const origin=cities[j], lerp=(end)=>origin.map((v,i)=>v+(end[i]-v)*k/7).join(' ');
   mesh.push($('net-mesh').appendChild(svgNode('path',{d:`M${lerp(cities[(j+1)%3])}L${lerp(cities[(j+2)%3])}`,pathLength:1,'stroke-dasharray':1})));
 }
-const labels=[...document.querySelectorAll('.obstacles span')];
-function progress(id){const r=$(id).getBoundingClientRect();return clamp((68-r.top)/Math.max(1,r.height-innerHeight));}
-const marchCaption=document.getElementById('net-caption').textContent;
-let frame=0;
-function update(){
-  frame=0;
-  const p=progress('patrol');labels.forEach((el,i)=>el.classList.toggle('on',p>(i+1)*.24));
-  const n=Math.min(39,Math.floor(progress('months')*40));months.forEach((el,i)=>el.classList.toggle('on',i<=n));
-  $('tracks').style.setProperty('--travel', `${progress('months')*100}%`);
-  $('month-date').textContent=`${2017+Math.floor(n/12)} 年 ${n%12+1} 月`;$('month-count').textContent=`第 ${n+1} / 40 个月`;
-  const t=progress('network'),wide=t>=.56;
-  $('network').style.setProperty('--edge-offset',1-clamp((t-.28)/.24));
-  mesh.forEach((path,i)=>path.setAttribute('stroke-dashoffset',1-clamp((t-.56-i*.008)/.24)));
-  const date=wide?'2024 年':t>=.28?'2023 年 5 月':'2023 年 3 月';
-  if ($('net-date').textContent!==date) {
-    $('net-date').textContent=date;
-    $('net-caption').textContent=wide?'2024年，三地又形成“两江流域”协作机制。白城市检察院建设的公益诉讼“空天大数据”平台，利用卫星监测、北斗定位、无人机、第三方测绘和数据库套合，已向成员单位移送生态保护线索30余条。':t>=.28?'两个月后，白城、松原、大庆及相关基层检察院建立跨区域协作。':marchCaption;
+const chapter = $('chapter-six');
+const stage = chapter.querySelector('.inq-stage');
+const scenes = [...stage.querySelectorAll('.inq-scene')];
+const steps = scenes.map(scene => $(scene.dataset.for));
+const dates = [...$('network').querySelectorAll('.net-story')];
+const labels = [...$('patrol').querySelectorAll('.obstacles span')];
+let active = -1, frame = 0;
+function showScene(index) {
+  if (index === active) return;
+  active = index;
+  scenes.forEach((scene,i) => { scene.hidden = i !== index; });
+  $('inq-caption').textContent = steps[index].querySelector('small').textContent.replace(/^\d+ \/ /,'');
+  $('inq-index').textContent = String(index+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
+}
+function update() {
+  frame = 0;
+  const outer = chapter.getBoundingClientRect();
+  if (outer.bottom < 0 || outer.top > innerHeight) return;
+  // Keep the current graphic until the next heading enters the reading area.
+  const stacked = stage.offsetWidth > chapter.clientWidth * .7;
+  const inset = parseFloat(getComputedStyle(stage).top);
+  stage.classList.toggle('is-pinned',stacked && stage.getBoundingClientRect().top <= inset + 1);
+  const line = stacked ? inset + stage.offsetHeight + innerHeight * .21 : innerHeight * .49;
+  const rects = steps.map(step => step.getBoundingClientRect());
+  const index = rects.reduce((last,r,i) => r.top <= line ? i : last, 0);
+  showScene(index);
+  const {top,height} = rects[index];
+  const progress = clamp((line-top)/height);
+  switch (steps[index].id) {
+    case 'patrol':
+      labels.forEach((el,i)=>el.classList.toggle('on',progress >= i*.15));
+      break;
+    case 'months': {
+      const travel = clamp(progress/.84);
+      const n = Math.min(39,Math.floor(travel*40));
+      months.forEach((el,i)=>el.classList.toggle('on',i<=n));
+      $('tracks').style.setProperty('--travel', travel*100+'%');
+      $('month-date').textContent = (2017+Math.floor(n/12))+' 年 '+(n%12+1)+' 月';
+      $('month-count').textContent = '第 '+(n+1)+' / 40 个月';
+      break;
+    }
+    case 'network': {
+      const phase = dates.map(p=>clamp((line-p.getBoundingClientRect().top+innerHeight*.09)/(innerHeight*.19)));
+      stage.style.setProperty('--edge-offset',1-phase[1]);
+      mesh.forEach((path,i)=>path.setAttribute('stroke-dashoffset',1-clamp(phase[2]*1.6-i*.034)));
+      break;
+    }
   }
 }
 function queue(){if(!frame)frame=requestAnimationFrame(update);}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);update();
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);
+addEventListener('pageshow',queue);
+new ResizeObserver(queue).observe(chapter);
+update();
 
-$('inspect').onclick=()=>{const open=$('volume-result').hidden;$('volume-result').hidden=!open;$('inq-volume').classList.toggle('expanded',open);$('inspect').setAttribute('aria-expanded',String(open));$('inspect').textContent=open?'返回现场查获量':'查看完整调查';};
+// A control may be reachable at the lower edge before its section becomes active.
+function revealStep(step) {
+  if (steps[active] !== step) {
+    step.scrollIntoView({behavior:'instant',block:'start'});
+    update();
+  }
+}
+$('inspect').onclick=()=>{
+  revealStep($('inq-volume'));
+  const open=$('volume-result').hidden;
+  $('volume-result').hidden=!open;
+  stage.classList.toggle('expanded',open);
+  $('volume-number').textContent=open?'1.28 万余立方米':'约 4,499 立方米';
+  $('volume-label').textContent=open?'最终鉴定涉案量 · 虚线为现场查获量':'现场查获量';
+  $('inspect').setAttribute('aria-expanded',String(open));
+  $('inspect').textContent=open?'返回现场查获量':'查看完整调查';
+};
 const chain=[['卫星监测','发现地表变化'],['北斗定位','定位异常区域'],['无人机测绘','测量范围和体积'],['数据库套合','核对土地性质和保护边界'],['人工调查取证','确认数量、运输去向、行为人和许可手续']];
 const buttons=[];
 for(const [title,steps] of [['发现线索',chain.slice(0,4)],['形成证据',chain.slice(4)]]){
-  const group=document.createElement('fieldset');group.appendChild(document.createElement('legend')).textContent=title;$('inq-tools').append(group);
-  for(const [name,detail] of steps){const btn=document.createElement('button');btn.textContent=name;group.append(btn);buttons.push(btn);btn.onclick=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));$('tool-result').textContent=`${name}：${detail}。`;};}
+  const group=document.createElement('fieldset');
+  group.appendChild(document.createElement('legend')).textContent=title;
+  $('inq-tools').append(group);
+  for(const [name,detail] of steps){
+    const node=document.createElement('li');
+    node.textContent=name;
+    $('tool-chain').append(node);
+    const btn=document.createElement('button');
+    btn.textContent=name;
+    group.append(btn);
+    buttons.push(btn);
+    btn.onclick=()=>{
+      revealStep($('evidence'));
+      chooseTool(btn);
+    };
+  }
 }
-buttons[0].click();
-function measure(){const limit=Number($('land-kind').value),amount=Number($('inq-amount').value),met=amount>=limit;$('inq-ruler').classList.toggle('met',met);$('inq-ruler').style.setProperty('--mark',`${100*limit/1500}%`);$('amount-out').textContent=`${amount} 立方米`;$('limit-out').textContent=`${met?'已达到':'未达到'} ${limit} 立方米数量标准。对应毁坏面积标准：${limit===500?3:6} 亩。`;}
-$('land-kind').addEventListener('change',measure);$('inq-amount').addEventListener('input',measure);measure();
+function chooseTool(selected){
+  buttons.forEach((btn,i)=>{
+    const chosen=btn===selected;
+    btn.setAttribute('aria-pressed',String(chosen));
+    $('tool-chain').children[i].classList.toggle('current',chosen);
+    if (chosen) $('tool-result').textContent=chain[i].join('：')+'。';
+  });
+}
+chooseTool(buttons[0]);
+
+function measure(){
+  const limit=Number($('land-kind').value), amount=Number($('inq-amount').value);
+  const met=amount>=limit;
+  chapter.classList.toggle('met',met);
+  chapter.style.setProperty('--mark',100*limit/1500+'%');
+  chapter.style.setProperty('--amount',100*amount/1500+'%');
+  $('land-label').textContent=$('land-kind').selectedOptions[0].textContent;
+  $('threshold').textContent=limit+' m³';
+  $('slider-amount').textContent=$('amount-out').textContent=amount+' 立方米';
+  $('limit-out').textContent=(met?'已达到':'未达到')+' '+limit+' 立方米数量标准。对应毁坏面积标准：'+(limit===500?3:6)+' 亩。';
+}
+$('land-kind').addEventListener('change',measure);
+$('inq-amount').addEventListener('input',measure);
+$('inq-ruler').addEventListener('focusin',()=>revealStep($('inq-ruler')));
+measure();

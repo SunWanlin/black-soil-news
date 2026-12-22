@@ -502,7 +502,7 @@ function frameOpening() {
   const harvestFade = mobile ? 1 : reducedMotion ? soilFade : THREE.MathUtils.smoothstep(visible, .39, .76);
   canvas.style.opacity = 1 - soilFade;
   harvest.style.opacity = harvestFade;
-  const distance = document.querySelector('#story').getBoundingClientRect().bottom / innerHeight;
+  const distance = policy.getBoundingClientRect().bottom / innerHeight;
   let blend = THREE.MathUtils.clamp((distance - .05) / .85, 0, 1);
   blend = reducedMotion ? Number(blend >= .5) : blend * blend * (3 - 2 * blend);
   document.documentElement.style.setProperty('--opening-opacity', blend);
@@ -657,7 +657,7 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-setTargetForScene(0,'field');
+setTargetForScene(0);
 updateExplorer();
 frameOpening();
 animate();
