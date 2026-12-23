@@ -35,12 +35,27 @@ main > section[id^="chapter-"] h4 {
 main > section[id^="chapter-"] :is(.chapter-intro,.cases-intro,.flow-intro,.ledger-intro,.farm-intro,.rc-intro) > p:last-child {
   font: 400 18px/1.9 var(--chapter-sans);
 }
-#top > section[id^="chapter-"] :is(.story-card,.case-step,.flow-detail,.ledger-step,.farm-copy,.rc-timeline) p:where(:not(.step-label,.ledger-value,.ledger-note,.ledger-conversion,.case-date,.case-index,.case-amount)),
+#top > section[id^="chapter-"] :is(.story-card,.case-step,.flow-detail,.ledger-step,.rc-timeline) p:where(:not(.step-label,.ledger-value,.ledger-note,.ledger-conversion,.case-date,.case-index,.case-amount)),
 #chapter-six article p:not(.patrol-key),
 #chapter-eight :is(.rc-timeline blockquote,.rc-timeline summary,.rc-audit),
-#chapter-seven :is(.farm-measures,.farm-controls label) {
+#chapter-seven .farm-controls label {
   font: 400 15px/1.9 var(--chapter-sans);
 }
 /* Keep long headlines within the same measure as the opening chapter. */
 #chapter-five .ledger-intro, #chapter-eight .rc-intro { max-width: 900px; }
 #chapter-seven .farm-intro h2 { max-width: 15em; }
+#chapter-seven .farm-intro > p:not(.chapter-number) {
+  max-width: 46em;
+  font: 400 18px/1.9 var(--chapter-sans);
+  color: #cfbea0;
+}
+#chapter-seven .farm-copy { font-size: 18px; }
+#chapter-seven .farm-copy :is(p,.farm-measures) { line-height: 1.9; }
+#chapter-seven .farm-copy h4 { font-size: 1.06em; }
+.farm-narrow-break { display: none; }
+@media (max-width: 760px) {
+  #chapter-seven .farm-intro { padding-top: 76px; }
+  #top #chapter-seven #farm-title { font-size: min(9.8vw, 48px); }
+  .farm-narrow-break { display: inline; }
+  #chapter-seven .farm-copy { font-size: 17px; }
+}
