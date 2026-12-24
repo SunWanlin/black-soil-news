@@ -320,3 +320,15 @@ body.reduced-motion :is(.volume-high,.volume-low,.tool-art [data-tool-art]){tran
 #top #chapter-seven .farm-drive-handle{cursor:grab;touch-action:none}
 #top .ledger-scales{color:#e8c281}
 #top .ledger-stage .ledger-cut,#top .ledger-stage .repair-section{overflow:visible}
+
+#story h1:has(+ .story-subtitle) { margin-bottom: 0; }
+#story .story-subtitle {
+  margin: clamp(14px, 2.4vh, 24px) 0 clamp(10px, 1.6vh, 18px);
+  color: var(--wheat, #efc487);
+  font: 600 clamp(18px, 2.1vw, 32px)/1.45 var(--serif, "Songti SC", serif);
+  letter-spacing: .055em;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  #story .story-subtitle { font-size: clamp(16px, 4.7vw, 22px); margin: 12px 0 8px; }
+}
