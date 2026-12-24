@@ -1,8 +1,39 @@
 const stage = document.querySelector('.ledger-stage');
 const steps = [...document.querySelectorAll('.ledger-step')];
+// Peat, court record and reinstatement share a restrained earth palette.
+const drawMany=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const grainPattern=(id,base)=>`<pattern id="${id}" width="62" height="43" patternUnits="userSpaceOnUse"><rect width="62" height="43" fill="${base}"/>${drawMany(87,i=>`<ellipse cx="${i*53%62}" cy="${i*17%43}" rx="${.45+(i%9)**2*.032}" ry="${.4+i%4*.23}" fill="${['#e5bd87','#211713','#b07747','#35231e'][i%4]}" opacity=".46"/>`)}</pattern>`;
+const bankPlants=(start,n,y)=>drawMany(n,i=>`<g transform="translate(${start+i*6} ${y}) scale(1 ${.55+.38*Math.sin(i*8)})"><path d="M0 3Q-1-11-7-15L0-5Q3-21 5-22L2-6L8-12L2 3Z" fill="${['#7d8e47','#99a552','#647c43','#b1ac62'][i%4]}"/></g>`);
+const sectionCut=stage.querySelector('.ledger-cut');
+sectionCut.innerHTML=`<defs>${grainPattern('peat-humus','#513824')}${grainPattern('peat-clay','#90603b')}<clipPath id="peat-cut"><path id="peat-edge"/></clipPath></defs><ellipse cx="205" cy="134" rx="193" ry="11" fill="#191714"/>
+<g clip-path="url(#peat-cut)"><path d="M18 39H394V134H18Z" fill="url(#peat-clay)"/><path d="M18 37H394V89Q330 113 249 94T108 101L18 97Z" fill="url(#peat-humus)"/><path d="M18 37H394V54L18 48Z" fill="#382a1d"/>
+${drawMany(23,i=>`<path d="M${26+i*15} 39q-4 9 3 17t-2 ${8+i%6*3}m1 -11l-7 6m7 -12l4 4" stroke="#cab183" opacity=".64" stroke-width=".95" fill="none"/>`)}
+<path d="M18 40Q51 33 98 39T198 39T296 39T396 40" stroke="#819051" stroke-width="6" fill="none"/>${bankPlants(21,62,38)}</g>
+<path d="M19 133H398" stroke="#a48254"/><g id="peat-pile"><path d="M233 133l23-6 15-12 13 1 16-10 18 6 14 12 34 9Z" fill="url(#peat-humus)" stroke="#936f4a"/>${drawMany(28,i=>`<ellipse cx="${252+i*5}" cy="${130+i*7%9}" rx="${i%4+1}" ry="${1+i%3}" fill="${['#73492d','#906744','#4f3625'][i%3]}"/>`)}</g><g id="peat-grains"/>`;
+const scales=stage.querySelector('.ledger-scales');
+scales.innerHTML=`<defs><linearGradient id="court-brass"><stop stop-color="#b3874c"/><stop offset=".48" stop-color="#f1d69c"/><stop offset="1" stop-color="#be904d"/></linearGradient></defs><g fill="url(#court-brass)" stroke="none"><path d="M116 20h8l3 67h-14Z M96 94h48l-8-10h-32Z M88 97h64l6 7H82Z"/><circle cx="120" cy="12" r="6"/></g><path d="M40 32Q70 34 106 24Q120 18 134 24Q168 34 200 32" stroke="#dfbd7e" stroke-width="4"/><circle cx="120" cy="23" r="7" fill="#463524" stroke="#efd396"/>${[50,190].map(x=>`<g transform="translate(${x} 32)"><path d="M-35 39L0 0 35 39M0 0V39" stroke="#d6ba85" stroke-width="1.5"/><circle r="3" fill="#efce8a"/><path d="M-36 39Q0 77 36 39Z" fill="url(#court-brass)" stroke="#e2c18a"/><path d="M-24 44h48" stroke="#866538" stroke-width="1.2"/></g>`).join('')}`;
+stage.querySelector('.ledger-file svg').insertAdjacentHTML('beforeend',`<g stroke="#886c44" stroke-width="1" opacity=".34">${[36,291].map(x=>`<path d="M${x} 39h188m-188 93h188m-188 5h188"/>`).join('')}</g><path d="M444 12v36l8-7 8 7V12Z" fill="#93533a"/>`);
+const repairPlate=stage.querySelector('.repair-section');
+// Keep the fills inside this SVG: the market illustration is hidden during repair.
+const repairLayers=`<path d="M12 68H468V213H12Z" fill="url(#bank-clay)"/>
+<path d="M12 68H468V163Q386 174 308 161T150 167T12 157Z" fill="url(#bank-transition)"/>
+<path d="M12 68H468V123Q382 136 300 121T160 123T12 116Z" fill="url(#bank-dark)"/>
+<path d="M12 69H468" stroke="#342419" stroke-width="5"/>
+${drawMany(32,i=>`<path transform="translate(${18+14*i} 68) scale(1 ${.52+(i*19%23)/36})" d="M0 0q-4 10 1 17t-3 17m4-13 5 6M-1 12l-6 6" fill="none" stroke="#bf9868" stroke-width=".8" opacity=".72"/>`)}`;
+repairPlate.innerHTML=`<defs>${grainPattern('bank-clay','#956741')}${grainPattern('bank-transition','#734b32')}${grainPattern('bank-dark','#493326')}
+<clipPath id="reclaim-pit"><path d="M114 68l21 14 8 29 19 16 13 36 31 12 84-4 13-23 24-20 7-32 27-28Z"/></clipPath>
+<clipPath id="rise-mask"><rect id="repair-soil" x="100" y="175" width="270" height="120"/></clipPath>
+<linearGradient id="bank-shadow" x2="0" y2="1"><stop stop-color="#34281f"/><stop offset="1" stop-color="#171513"/></linearGradient></defs>
+${repairLayers}<path d="M12 68H114M361 68H468" stroke="#8c994e" stroke-width="5"/>${bankPlants(16,17,68)+bankPlants(364,17,68)}
+<g clip-path="url(#reclaim-pit)"><rect x="100" y="66" width="270" height="120" fill="url(#bank-shadow)"/>
+<path d="M116 72l19 9 46 70 25 12 73-3 44-39 22-47" stroke="#5a443322" stroke-width="17" fill="none"/>
+<g clip-path="url(#rise-mask)">${repairLayers}<path id="fill-surface" d="M108 1q21-2 45 0t49 0t45 0t55 0t62 0" stroke="#c59866" stroke-width="3" fill="none"/></g></g>
+<path d="M114 68H361" stroke="#d6be8c" stroke-dasharray="5 6" stroke-width="1.5"/>
+<g id="repair-cover"><path d="M112 68H365" stroke="#87934d" stroke-width="5"/>${bankPlants(117,41,68)}</g>
+<g id="repair-check" transform="translate(302 9)"><path d="M0 1V91h7V1Z" fill="#e9ce98"/><path d="${drawMany(11,i=>`M0 ${6+i*8}h${i%2?3:5}`)}" stroke="#674f2a" stroke-width="1.5"/></g>`;
 const edge = document.querySelector('#peat-edge');
 const grains = document.querySelector('#peat-grains');
-const flecks = document.querySelector('#peat-flecks');
+
 const total = document.querySelector('#ledger-repair-total');
 const slider = document.querySelector('#ledger-progress');
 const output = document.querySelector('#ledger-progress-value');
@@ -14,15 +45,15 @@ function dot(parent,x,y,r,color) {
   parent.append(node); return node;
 }
 const hues=['#a88460','#846449','#bb9b71','#5a4638'];
-for(let i=0;i<112;i++) dot(flecks,19+(i*79)%330,22+(i*47)%102,1+(i%3)*.3,hues[i%4]);
 const grainsList=Array.from({length:64},(_,i)=>dot(grains,0,0,1+(i%4)*.44,hues[i%4]));
 function erode(progress) {
   const x=348-143*progress;
-  edge.setAttribute('d',`M18 16H${x}l9 17 -12 11 15 18 -7 12 11 19 -3 16 14 19H18Z`);
+  edge.setAttribute('d',`M18 6H${x}l0 36 -9 12 13 17 -6 18 11 12 -3 16 14 19H18Z`);
+  stage.querySelector('#peat-pile').setAttribute('opacity',Math.max(0,(progress-.72)/.28));
   grainsList.forEach((node,i)=>{
     const t=(progress*3+i*.618)%1;
     node.setAttribute('cx',x+6+25*t+(i%9)*2.4+47*t*t);
-    node.setAttribute('cy',24+(i%7)*11+77*t*t);
+    node.setAttribute('cy',40+(i%7)*9+45*t*t);
     node.setAttribute('opacity', Math.min(1,progress*12)*(1-t));
   });
 }
@@ -30,10 +61,13 @@ function erode(progress) {
 function updateRepair() {
   const percent = Number(slider.value);
   output.value = `${percent}%`;
-  stage.querySelector('#repair-soil').setAttribute('transform', `translate(0 ${96*(1-Math.min(percent/40,1))})`);
-  stage.querySelector('#repair-cover').setAttribute('opacity', Math.max(0,Math.min(1,(percent-40)/35)));
+  const surface=175-107*Math.min(1,percent/90);
+  stage.querySelector('#repair-soil').setAttribute('y',surface);
+  stage.querySelector('#fill-surface').setAttribute('transform','translate(0 '+surface+')');
+  stage.querySelector('#repair-cover').setAttribute('opacity',Math.min(1,Math.max(0,(percent-90)/7)));
+  stage.querySelector('#repair-check').setAttribute('opacity',Math.max(0,(percent-97)/3));
   phases.forEach((phase, index) => {
-    phase.classList.toggle('is-lit', percent > [0, 40, 75][index]);
+    phase.classList.toggle('is-lit', percent > [0, 45, 97][index]);
   });
 }
 slider.addEventListener('input', updateRepair);
