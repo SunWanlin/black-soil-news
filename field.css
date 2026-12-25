@@ -65,6 +65,13 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif}
 .inq-layout{position:relative;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(38px,5.4vw,85px)}
 #top .inq-stage{background:var(--inq-bg);border-radius:22px;box-shadow:0 0 0 1px #ffffff0f,0 12px 40px #0001;overflow:hidden}
 #top .inq-stage figcaption{height:auto;min-height:65px;background:#1e241c;color:#e5e4d8;border:0;padding:10px 20px;gap:10px}
+@media (min-width:801px) {
+  #top .inq-stage {
+    --inq-caption-height:65px;
+    top:max(var(--inq-top), (100svh - var(--inq-height) - var(--inq-caption-height)) / 2);
+  }
+  #top .inq-stage figcaption {min-height:var(--inq-caption-height)}
+}
 #inq-caption{font:600 18px/1.4 var(--chapter-sans);letter-spacing:.06em}
 #top #inq-index{color:#e6c689;font:16px/1 Georgia,serif;letter-spacing:.06em;white-space:nowrap;margin-left:auto}
 #top .inq-scene{position:relative;border:0}
